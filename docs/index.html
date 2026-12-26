@@ -3,329 +3,789 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>30EBSE — eBook by Sentence</title>
-<meta name="description" content="한 쪽에 한 문장씩 읽는 e-ink 리더. 구글 드라이브 폴더 하나에 글을 넣으면 끝 — 로그인 없음.">
-<meta name="theme-color" content="#b7c0c9">
-<meta property="og:title" content="30EBSE — eBook by Sentence">
-<meta property="og:description" content="한 쪽에 한 문장씩 읽는 e-ink 리더">
-<meta property="og:image" content="img/hero.jpg">
+<title>30EBSE — 독서를 한 문장씩 한다면?</title>
+<meta name="description" content="한 쪽에 문장 하나만 놓는 e-ink 리더. 구글 드라이브 폴더에 넣어 둔 글을 로그인 없이 읽습니다.">
+<meta name="theme-color" content="#f8f3e9">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://30ebse.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://30ebse.vercel.app/">
+<meta property="og:title" content="독서를 한 문장씩 한다면?">
+<meta property="og:description" content="30EBSE — 한 쪽에 문장 하나만 놓는 e-ink 리더">
+<meta property="og:image" content="https://30ebse.vercel.app/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100;0,400;1,100&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100;0,300;1,100;1,300&display=swap" rel="stylesheet">
+<link rel="preload" href="font/a2z-100.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /*
-    바탕색 — 첫 사진의 바탕(#b7c0c9).
-    나머지 — DESIGN-lovable.md: 차콜(#1c1c1c)의 투명도 계조, 400/600 두 굵기,
-    가는 선으로 묶고 그림자는 쓰지 않는다, 6px 단추 · 12px 카드.
-    영문 타이틀만 따로 — Geist Mono 100.
+    글꼴 — 영문·숫자는 모두 Geist Mono(큰 글자는 Thin). 한글은 큰 글자가 에이투지체 Thin, 나머지가 카카오 작은글씨 Light.
+      카카오는 한글과 빈칸·문장부호만 맡는다(unicode-range). 고정폭 빈칸이 한글 사이에 끼면 벌어져 보인다.
+    크기 — 큰 글자(--L)와 작은 글자(--S) 둘뿐이다. 중간은 쓰지 않는다. 한글 모드는 둘 다 영문 모드보다 작다.
+      예외는 카드 숫자·맨 아래 이름(그림처럼 쓰는 숫자)과, 기기 화면·예시 칸 속 글(앱 화면을 그린 것).
+    나눔 — 좌우로 나눌 때는 늘 4:6 이다(--four). 제목·기기가 4, 설명·카드가 6.
+    색 — 바탕은 둘뿐이다. --paper(밝은 베이지)와 --night(폰 구역의 어두운 색).
+      기기 몸체·화면·목업이 놓이는 자리도 모두 이 둘 중 하나로만 칠한다. 예외는 카드의 예시 칸(--bright)과 글 칸(--pale), 머리띠(--veil).
+      그러데이션은 쓰지 않는다. 그림자는 그린 기기에만, 넓고 연하게. 글자색 --ink 는 --night 와 같은 색이다.
   */
+  @font-face{font-family:"A2Z";font-weight:100;src:url(font/a2z-100.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Kakao";font-weight:300;src:url(font/kakao-small-sans-300.woff2) format("woff2");font-display:swap;
+    unicode-range:U+AC00-D7A3,U+3131-3163,U+20-22,U+27-29,U+2C,U+2E,U+3A-3B,U+3F,U+A0,U+B7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026}
+
   :root{
-    --bg:#b7c0c9;
-    --line:#9ca3ab;      /* 선 — 바탕색보다 15% 어둡게 */
-    --charcoal:#1c1c1c;
-    --slate:#3f4c59;     /* 바탕색에서 진해진 청회색 — 설명 글 */
-    --deep:#171d23;      /* 바탕색을 누른 청회색 — 폰 구역 색면 */
-    --black:#0b0b0b;     /* 푸터 */
-    --c04:rgba(28,28,28,.04);
-    --c03:rgba(28,28,28,.03);
-    --offwhite:#fcfbf8;
-    --inset:rgba(255,255,255,.2) 0 .5px 0 0 inset, rgba(0,0,0,.2) 0 0 0 .5px inset, rgba(0,0,0,.05) 0 1px 2px 0;
-    --focus:rgba(0,0,0,.1) 0 4px 12px;
-    --sans:ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-    --mono:"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --wrap:1200px;
-    --gap:128px;         /* 구역 위아래 여백 */
-    --optical:3px;       /* 큰 제목 아래 작은 글 시각 보정 */
+    --paper:#f8f3e9;
+    --night:#1d1a16;
+    --bright:#fffefa;
+    --pale:#faf7f0;                    /* 카드의 글 칸. --paper 에 흰색 30% */
+    --veil:rgba(228,224,214,.5);        /* 머리띠. --paper 위에 얹히면 꼭 4% 어둡다 */
+    --veil-dark:rgba(27,24,20,.5);      /* 어두운 구역 위의 머리띠. --night 보다 4% 어둡다 */
+    --ink:var(--night);
+    --soft:#5a5348;
+    --line:rgba(29,26,22,.22);
+    --edge:rgba(29,26,22,.5);
+    --light:var(--paper);
+    --light-soft:rgba(248,243,233,.7);
+    --light-line:rgba(248,243,233,.26);
+    --light-edge:rgba(248,243,233,.5);
+    --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --k:1;
+    --head:var(--mono);
+    --big:var(--mono);
+    --small:var(--mono);
+    --track:-.055em;
+    --fit:7.8;
+    --lh:1.08;
+    --pad:clamp(24px,calc(1.7vw + 8px),36px);   /* 화면 좌우 여백 */
+    --L:calc(clamp(44px,4.8vw,96px)*var(--k));
+    --S:13px;
+    --four:minmax(0,4fr) minmax(0,6fr);
+    --nav:58px;
+    --gap:clamp(72px,7.2vw,128px);    /* 구역의 위아래 여백. 모든 구역이 같다 */
+    --h:clamp(480px,38vw,780px);     /* 설명 옆 기기의 높이. 제목 윗끝과 기기 윗변, 목록 끝과 기기 아랫변이 맞는다 */
+    --trim:calc(var(--L)*.175);                  /* 큰 글자의 줄 상자 위 빈 자리. 이만큼 올려 글자 윗끝을 옆 상자와 맞춘다 */
+    /* ░ — 앱이 누름을 알리는 성긴 점무늬 */
+    --dots:radial-gradient(circle,currentColor .8px,transparent 1.1px) 0 0/4px 4px;
   }
+  html[lang=ko]{
+    --k:.86;
+    --head:"A2Z","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    --S:12px;
+    --big:"Kakao","Geist Mono","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    --small:"Kakao","Geist Mono","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    --track:-.045em;
+    --fit:7.5;
+    --lh:1.26;
+    --trim:calc(var(--L)*.217);
+    --L:calc(clamp(44px,4.8vw,96px)*var(--k));
+  }
+
   *{box-sizing:border-box}
-  /* 문서 밖(넘겨 당긴 자리·좌우)은 푸터의 검정으로 — 바탕색은 본문(body)에만 */
-  html{scroll-behavior:smooth;background:var(--black);overscroll-behavior:none}
-  body{margin:0;background:var(--bg);color:var(--charcoal);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
-  html[lang=en] body{word-break:normal}
+  html{background:var(--paper);-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--small);font-size:var(--S);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  html[lang=ko] body{word-break:keep-all}
   img{display:block;max-width:100%;height:auto}
-  a{color:var(--charcoal)}
-  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  a{color:inherit}
+  h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
+  h1,h2,h3{text-wrap:balance}
+  h1,h2{font-family:var(--head);font-weight:100;font-size:var(--L);letter-spacing:var(--track);line-height:var(--lh)}
+  section h2{margin-top:calc(var(--trim)*-1)}
+  html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] .cap{word-spacing:.03em}
+  h3{font-family:var(--big);font-weight:300;font-size:var(--S);line-height:1.7}
+  .num{font-family:var(--mono);font-style:italic;font-weight:100;letter-spacing:-.04em}
+  .label{line-height:1.4}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  .skip{position:fixed;left:8px;top:-80px;z-index:50;background:var(--ink);color:var(--light);padding:12px 16px}
+  .skip:focus{top:8px}
 
-  /* 첫 화면 — 비율을 지킨 채 화면 가득 */
-  .cover{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
-  .cover img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+  /* 단추 — 네모 하나에 기호 칸을 맞붙인다 */
+  .go{display:inline-flex;text-decoration:none;line-height:1;white-space:nowrap}
+  .go span{display:flex;align-items:center;height:46px;border:1px solid currentColor;position:relative}
+  .go span:first-child{padding:0 26px}
+  .go span:last-child{justify-content:center;border-left:0}
+  .go span::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:0;transition:opacity .15s}
+  .go:hover span::before{opacity:.38}
+  .go:active span::before{opacity:.7}
 
-  /* GNB */
-  nav{position:fixed;top:0;left:0;right:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s ease,background-color .3s,border-color .3s}
-  nav.on{transform:none}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .logo{font-family:var(--mono);font-weight:100;font-size:20px;text-decoration:none;transition:color .3s}
-  nav .right{display:flex;gap:16px;align-items:center}
-  /* KO | EN — 글자 사이 연한 막대 하나로만 가른다. 고른 쪽은 진하게, 아닌 쪽은 흐리게 */
-  .lang{display:inline-flex;align-items:center}
-  .lang button{font:inherit;font-family:var(--mono);font-size:13px;letter-spacing:.06em;line-height:1;padding:8px 10px;border:0;background:none;color:var(--charcoal);opacity:.4;cursor:pointer;transition:opacity .2s,color .3s}
-  .lang button:hover{opacity:.75}
-  .lang button[aria-pressed=true]{opacity:1}
-  .lang button:focus-visible{outline:none;box-shadow:var(--focus);border-radius:4px}
-  .lang .bar{width:1px;height:12px;background:var(--line);transition:background-color .3s}
-  nav.inv{background:color-mix(in srgb,var(--deep) 86%,transparent);border-bottom-color:rgba(252,251,248,.1)}
-  nav.inv .logo{color:var(--offwhite)}
-  nav.inv .lang button{color:var(--offwhite)}
-  nav.inv .lang .bar{background:rgba(252,251,248,.25)}
-  nav.inv .btn.dark{background:var(--offwhite);color:var(--charcoal)}
-  nav.inv .btn.dark:hover{background:var(--deep);color:var(--offwhite);box-shadow:inset 0 0 0 1px rgba(252,251,248,.5)}
+  /* 머리 */
+  .bar{position:fixed;inset:0 0 auto;z-index:20;height:var(--nav);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad);color:var(--ink);border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
+  .bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--veil);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .3s}   /* 아래로 지나가는 것이 흐릿하게 비친다 */
+  .bar.lit{color:var(--light);border-color:var(--light-line)}
+  .bar.lit::before{background:var(--veil-dark)}
+  .bar .name{display:grid;place-items:center;padding:8px}
+  .bar .name svg{height:27px;width:auto;fill:currentColor}
+  .lang{display:inline-flex;border:1px solid currentColor;justify-self:start}
+  .lang button{font-family:var(--mono);height:34px;width:42px;position:relative}
+  .lang button+button{border-left:1px solid currentColor}
+  .lang button[aria-pressed=true]::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:.42}
+  .bar .get{justify-self:end}
+  .bar .go{font-family:var(--mono)}
+  .bar .go span,.bar .go span:first-child{height:34px;padding:0 13px}
+  .bar .go span:last-child{min-width:62px}
 
-  /* 단추 — 롤오버는 흰색으로 반전 */
-  .btn{display:inline-block;font-size:16px;line-height:1.5;padding:8px 16px;border-radius:6px;text-decoration:none;transition:background-color .2s,color .2s,box-shadow .2s}
-  .btn:active{opacity:.8}
-  .btn:focus-visible{outline:none;box-shadow:var(--focus)}
-  .btn.dark{background:var(--charcoal);color:var(--offwhite);box-shadow:var(--inset)}
-  .btn.dark:hover{background:#fff;color:var(--charcoal);box-shadow:inset 0 0 0 1px var(--charcoal)}
-  .btn.sm{font-size:14px;padding:6px 14px}
-  .btn.lg{padding:12px 28px}
+  /* 첫 화면 — 기기는 가운데 멈춰 있고, 그 안에서 책 한 쪽이 문장 하나로 바뀐다. 큰 글은 모두 첫 제목 자리에서 갈린다 */
+  .open{height:380vh;position:relative;background:var(--paper)}
+  .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper);color:var(--ink)}
+  .desk{position:absolute;left:0;top:0;width:0;height:0}
 
-  .title{padding:var(--gap) 0;text-align:center}
-  .title .lead{font-size:15.5px;line-height:1.5;color:var(--slate);margin:0 auto 40px;max-width:30em}
-  .note{font-size:14px;color:var(--slate);margin-top:16px}
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
-  .reveal.in{opacity:1;transform:none}
-  .reveal.d1{transition-delay:.15s}
+  /* 그린 기기 — e-ink 리더. 폭(--w) 하나로 전체가 정해진다 */
+  .dev{position:relative;width:var(--w);aspect-ratio:740/1055;border-radius:calc(var(--w)*.045);background:var(--paper);box-shadow:0 0 0 1px var(--edge),0 calc(var(--w)*.07) calc(var(--w)*.14) rgba(48,38,30,.05),0 calc(var(--w)*.18) calc(var(--w)*.42) rgba(48,38,30,.1)}
+  .dev .screen{position:absolute;left:8.1%;top:5.7%;width:83.8%;height:79.6%}
+  .screen{background:var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden;container-type:inline-size;color:var(--ink)}
+  .stage{display:grid;place-items:start center;padding:var(--gap) 0;container-type:inline-size}
+  .stage .dev{--w:min(86cqw,calc(var(--h)*740/1055))}
+  .desk .dev{position:absolute;left:0;top:0;transform:translate(-50%,-45.5%)}
+  .sheet{position:absolute;left:0;top:0;width:500px;transform-origin:0 0;color:var(--ink);visibility:hidden}
+  .sheet p{font-family:var(--big);font-size:calc(19px*var(--k));line-height:1.85;text-align:left}
+  html[lang=ko] .sheet p{font-size:18px;letter-spacing:-.02em}
+  html[lang=en] .sheet p{font-size:16px;line-height:1.75}
+  .sheet p+p{margin-top:1em}
+  .sheet .keep{visibility:hidden}
+  .solo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--sw);text-align:center;visibility:hidden}
+  .sheet .solo{font-size:var(--sf)!important;letter-spacing:-.04em!important;line-height:1.75!important;text-align:center;margin:0}
+  .fly{position:absolute;left:0;top:0;transform-origin:0 0;font-family:var(--big);white-space:pre;line-height:1}
+  .desk .n,.desk .c{opacity:0}
+  /* 첫 화면의 큰 글 넷은 모두 1.5배. 기기 위로 겹친다. 줄은 정한 자리에서만 바뀌므로, 가장 긴 줄(--fit em)이 화면 폭을 넘지 않게 줄인다 */
+  .ask h1,.cap{font-size:min(calc(clamp(66px,7.2vw,200px)*var(--k)),calc((100vw - 2*var(--pad))/var(--fit)));white-space:nowrap}
+  .ask{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 36px)}
+  .answer{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 4px);max-width:26em;line-height:1.7}
+  .cap{font-weight:100;position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 36px);color:var(--ink);font-family:var(--head);letter-spacing:var(--track);line-height:var(--lh);opacity:0}
 
-  section{padding:var(--gap) 0}
-  .eyebrow{font-size:14px;color:var(--slate);margin:0 0 16px}
-  h2{font-size:clamp(36px,4.6vw,48px);font-weight:600;line-height:1.05;letter-spacing:-1.2px;margin:0 0 24px}
-  .intro{font-size:15.5px;line-height:1.5;color:var(--slate);max-width:34em;margin:0}
-  section .eyebrow,section .intro{padding-left:var(--optical)}
+  /* 정한 것들 — 왼쪽 제목은 멈춰 있고 오른쪽이 흐른다 */
+  .decide{display:grid;grid-template-columns:var(--four);padding:var(--gap) var(--pad);border-top:1px solid var(--line)}
+  .decide .left{padding-right:var(--pad)}
+  .decide .stick{position:sticky;top:calc(var(--nav) + var(--gap) - var(--trim))}
+  .cards{padding-left:var(--pad);display:grid;gap:clamp(16px,1.7vw,28px)}
+  .card{border:1px solid var(--line)}
+  .vis{aspect-ratio:2/1;position:relative;overflow:hidden;background:var(--bright);display:grid;place-items:center;font-family:var(--big)}
+  .v-ui,.v-clock{font-size:calc(clamp(15px,1.5vw,21px)*var(--k));line-height:1.75;text-align:center}
+  .v-ui .top{position:absolute;left:20%;right:20%;top:13%;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:22px;line-height:1}
+  .v-ui .top i{font-weight:300;font-size:14px;color:var(--soft)}
+  .v-ui .band{position:absolute;left:24%;right:24%;bottom:17%;height:9px;background:linear-gradient(var(--ink),var(--ink)) left center/62% 1px no-repeat,repeating-linear-gradient(90deg,var(--soft) 0 1px,transparent 1px 4px) center/100% 1px no-repeat}
+  .v-ui .band::after{content:"";position:absolute;left:62%;top:0;width:9px;height:9px;border:1px solid var(--ink);background:var(--bright)}
+  .v-clock{container-type:inline-size}
+  .card .v-clock .num{position:absolute;inset:0;display:grid;place-items:center;font-size:35cqw;letter-spacing:-.08em;line-height:1;opacity:.34}
+  .v-clock span{position:relative}
+  /* 글 칸 — 왼쪽에 숫자, 오른쪽에 제목과 설명. 선 없이 자리로만 나눈다 */
+  .card .txt{--n:clamp(31px,3.96vw,78px);background:var(--pale);display:grid;grid-template-columns:calc(var(--n)*2.8) minmax(0,1fr);column-gap:calc(var(--n)*.46);align-items:start;padding:26px 24px 34px}
+  .card .txt .num{font-style:normal;font-size:var(--n);line-height:.86;white-space:nowrap}
+  .card .num small{font-family:var(--small);font-style:normal;font-weight:300;font-size:var(--S);letter-spacing:0;margin-left:.6em}
+  .card .txt p{margin-top:4px;color:var(--soft);max-width:36em;text-wrap:pretty}
+  .v-short{font-size:calc(26px*var(--k))}
+  .v-four{font-size:calc(clamp(15px,1.5vw,21px)*var(--k));line-height:1.8;text-align:center}
+  .v-four span{display:block}
+  .v-four span:last-child{opacity:.28;border-top:1px dashed currentColor;margin-top:.4em;padding-top:.3em}
+  .v-tap{display:block}
+  .v-tap div{position:absolute;display:grid;place-items:center;font-size:calc(16px*var(--k))}
+  .v-tap div::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:var(--o)}
+  .v-tap span{background:var(--bright);padding:4px 10px;position:relative}
+  .v-tap .u{inset:0 0 40%;--o:0;border-bottom:1px solid var(--line)}
+  .v-tap .p{left:0;top:60%;bottom:0;width:20%;--o:.22;border-right:1px solid var(--line)}
+  .v-tap .n{left:20%;top:60%;bottom:0;right:0;--o:.6}
 
-  .pages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:48px}
-  figure{margin:0}
-  .shot{background:#fff;border:1px solid var(--line);border-radius:12px}
-  figcaption{font-size:14px;color:var(--slate);margin-top:12px}
-  figcaption b{font-weight:600;color:var(--charcoal);margin-right:6px}
+  /* 읽어 보기 */
+  .read{display:grid;grid-template-columns:var(--four);border-top:1px solid var(--line)}
+  .read,.folder{overflow:hidden;overflow:clip}   /* 기기 그림자는 나눔선에서 끊는다 */
+  .read .screen{user-select:none;-webkit-user-select:none}
+  .screen .n,.screen .c{position:absolute;left:0;right:0;text-align:center;font-family:var(--mono);font-style:italic;font-weight:300;font-size:max(10px,3.4cqw);line-height:1;color:var(--soft);pointer-events:none}
+  .screen .n{top:14%}.screen .c{bottom:14%}
+  .screen .s{position:absolute;left:14%;right:14%;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--big);font-size:max(13px,4.3cqw);line-height:1.75;pointer-events:none}
+  html[lang=en] .screen .s{left:11%;right:11%;font-size:max(12px,3.9cqw);line-height:1.65}
+  .screen .big{position:absolute;inset:0;display:grid;place-items:center;font-size:32cqw;color:var(--ink);opacity:0;pointer-events:none}
+  .screen .big.on{opacity:.35}
+  .screen .flash{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none}
+  .screen .flash.on{opacity:1}
+  .hit{position:absolute}
+  .hit::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:0}
+  .hit:active::before,.hit.show::before{opacity:.32}
+  .hit:focus-visible{outline-offset:-4px}
+  .hit.up{inset:0 0 40%;width:100%}
+  .hit.pv{left:0;top:60%;bottom:0;width:20%}
+  .hit.nx{left:20%;top:60%;bottom:0;right:0}
+  .ui{position:absolute;left:18%;right:18%;bottom:17%;height:32px;display:none;z-index:2}
+  .screen.ui-on .ui{display:block}
+  .screen.ui-on .c{visibility:hidden}
+  .ui input{width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:linear-gradient(var(--ink),var(--ink)) left center/var(--f,0%) 1px no-repeat,repeating-linear-gradient(90deg,var(--soft) 0 1px,transparent 1px 4px) center/100% 1px no-repeat;cursor:pointer}
+  .ui input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border:1px solid var(--ink);background:var(--paper);border-radius:0}
+  .ui input::-moz-range-thumb{width:8px;height:8px;border:1px solid var(--ink);background:var(--paper);border-radius:0}
+  .guide{display:flex;flex-direction:column;justify-content:space-between;gap:72px;padding:var(--gap) var(--pad)}
+  .guide .src{color:var(--soft);margin-top:24px}
+  .acts{list-style:none;border-top:1px solid var(--ink)}
+  .acts button{display:grid;grid-template-columns:minmax(7.5em,1fr) 2fr 1.4em;gap:14px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline;position:relative}
+  .acts button::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:0}
+  .acts button:hover::before{opacity:.16}
+  .acts b{font-family:var(--big);font-weight:300}
+  .acts span{color:var(--soft)}
+  .acts i{font-family:var(--mono);font-style:normal;text-align:right}
 
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-  .split .shot{max-width:400px;justify-self:end}   /* 영역 오른쪽 끝 = 위 세 카드의 오른쪽 끝 */
+  /* 폴더 */
+  .folder{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);border-top:1px solid var(--line)}
+  .folder .how{display:flex;flex-direction:column;justify-content:space-between;gap:72px;padding:var(--gap) var(--pad)}
+  .folder .how>div p{margin-top:24px;color:var(--soft);max-width:48em}
+  /* 목록 화면 — e-ink 와 폰이 같이 쓴다 */
+  .lib{position:absolute;inset:14% 18%;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--big);font-size:max(9px,3.5cqw);line-height:1.3;font-weight:300}
+  .lib>div{display:grid;grid-template-columns:1fr auto 1.1em;gap:.7em;align-items:baseline}
+  .lib .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lib i{font-family:var(--mono);font-weight:300;opacity:.6}
+  .lib b{font-family:var(--mono);font-weight:300;text-align:right}
+  .lib .hd{font-family:var(--mono);font-size:1.3em}.lib .hd i{font-style:normal;opacity:1}
+  .lib .ft{grid-template-columns:1fr auto 1fr;font-family:var(--mono)}
+  .lib .off .t{opacity:.42}
+  .steps{list-style:none;border-top:1px solid var(--ink)}
+  .steps li{display:grid;grid-template-columns:2.4em minmax(7em,1fr) 2fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .steps i{font-family:var(--mono);font-style:italic;font-weight:300;color:var(--soft)}
+  .steps b{font-family:var(--big);font-weight:300}
+  .steps span{color:var(--soft)}
 
-  .formats{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
-  .formats span{font-size:14px;padding:6px 14px;border:1px solid var(--line);border-radius:9999px;background:var(--c03)}
+  /* 폰 */
+  .phone{display:grid;grid-template-columns:var(--four);background:var(--night);color:var(--light);overflow:hidden;overflow:clip}   /* 그림자가 베이지 쪽으로 새지 않게 */
+  .phone .guide .src{color:var(--light-soft);max-width:48em}
+  .phone .acts{border-color:var(--light)}
+  .phone .acts button{border-color:var(--light-line)}
+  .phone .acts span{color:var(--light-soft)}
+  .phone .acts [aria-pressed=true]::before{opacity:.24}
+  .ph{--w:calc(var(--h)*1084/2412);position:relative;width:var(--w);aspect-ratio:1084/2412;border-radius:calc(var(--w)*.135);background:var(--night);box-shadow:0 0 0 1px var(--light-edge),0 calc(var(--w)*.22) calc(var(--w)*.5) rgba(0,0,0,.6)}
+  .ph .scr{position:absolute;inset:calc(var(--w)*.032);border-radius:calc(var(--w)*.105);background:var(--night);box-shadow:0 0 0 1px var(--light-line);color:var(--light);overflow:hidden;container-type:inline-size}
+  .ph .cam{position:absolute;left:50%;top:2.1%;width:4.6%;aspect-ratio:1;border-radius:50%;border:1px solid var(--light-edge);transform:translateX(-50%);z-index:3}
+  .ph button.tap{position:absolute;inset:0;width:100%;z-index:2}
+  .ph button.tap:focus-visible{outline-color:var(--light);outline-offset:-8px}
+  .pg{position:absolute;inset:0;display:none}
+  .pg.on{display:block}
+  .pg .n,.pg .c{position:absolute;left:0;right:0;text-align:center;font-family:var(--mono);font-style:italic;font-weight:300;font-size:4cqw;opacity:.6}
+  .pg .n{top:15%}.pg .c{bottom:15%}
+  .pg .s{text-wrap:balance;word-break:keep-all;position:absolute;left:15%;right:15%;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--big);font-size:max(12px,5.5cqw);line-height:1.75}
+  html[lang=en] .pg .s{left:11%;right:11%;font-size:max(11px,4.7cqw);line-height:1.7}
+  .pg .big{position:absolute;inset:0;display:grid;place-items:center;font-size:31cqw;letter-spacing:-.07em;opacity:.5}
+  .pg .lib{inset:14% 14%;font-size:max(9px,4.4cqw)}
+  .pg .set{position:absolute;inset:14% 14%;font-size:max(9px,4.4cqw)}
+  .pg .set .hd{display:flex;justify-content:space-between;font-family:var(--mono);font-style:italic;margin-bottom:2.6em}
+  .pg .set .hd i{opacity:.45}
+  .pg .set .f{border-bottom:1px solid var(--light);padding:.5em 0;opacity:.62;white-space:nowrap;overflow:hidden}
+  .pg img{position:absolute;left:20%;top:50%;width:60%;height:auto;transform:translateY(-50%)}
 
-  /* 폰 구역 — 처음부터 화면 폭 전체, 모서리 없음 */
-  .phone-zone{padding:var(--gap) 0}
-  .phone-zone .panel{background:var(--deep);color:var(--offwhite);padding:min(18vh,160px) 0}
-  .phone-zone .eyebrow,.phone-zone .intro,.phone-zone figcaption{color:rgba(252,251,248,.62)}
-  .phone-zone figcaption b{color:var(--offwhite)}
-  .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
-  .phones img{border-radius:12px;border:1px solid rgba(252,251,248,.12)}
+  /* 알아 둘 것 */
+  .know{display:grid;grid-template-columns:var(--four);gap:var(--pad);padding:var(--gap) var(--pad)}
+  .know dl{border-top:1px solid var(--ink)}
+  .know dl div{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+  .know dt{font-family:var(--big)}
+  .know dd{color:var(--soft);margin-top:4px;max-width:52em}
+  .know em{font-style:normal;font-family:var(--mono);color:var(--ink)}
 
-  ol.steps{list-style:none;padding:0;margin:40px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  ol.steps li{counter-increment:s;border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--c03)}
-  ol.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--mono);font-weight:100;font-size:32px;line-height:1;margin-bottom:20px}
-  ol.steps b{display:block;font-size:20px;font-weight:400;line-height:1.25;margin-bottom:8px}
-  ol.steps span{font-size:14px;color:var(--slate)}
+  /* 바닥 */
+  footer{container-type:inline-size;background:var(--paper);border-top:1px solid var(--line);overflow:hidden;padding:var(--gap) var(--pad) 12px}
+  .spec{display:grid;grid-template-columns:var(--four);gap:var(--pad)}
+  .spec h3{line-height:1.7}
+  .spec dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px var(--pad)}
+  .spec dt{color:var(--soft)}
+  footer .giant{font-size:29.9cqw;line-height:.86;margin:0 0 var(--gap) -.041em;letter-spacing:-.045em;white-space:nowrap;user-select:none}
+  footer .end{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:56px;padding-top:12px}
+  footer .end>*{padding:8px 0;text-decoration:none}
+  footer .end>*:hover{text-decoration:underline;text-underline-offset:4px}
+  #licClose{height:34px;padding:0 16px;border:1px solid currentColor;position:relative}
+  #licClose::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:0}
+  #licClose:hover::before{opacity:.38}
 
-  .faq dl{margin:40px 0 0;border-top:1px solid var(--line)}
-  .faq dt{font-size:20px;line-height:1.25;padding-top:24px}
-  .faq dd{margin:8px 0 0;padding-bottom:24px;border-bottom:1px solid var(--line);color:var(--slate)}
-  code{font-family:var(--mono);font-size:.88em;background:var(--c04);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+  /* 라이선스 창 */
+  dialog{width:min(640px,calc(100vw - 2*var(--pad)));max-height:calc(100svh - 2*var(--pad));padding:28px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+  dialog::backdrop{background:var(--paper);opacity:.86}
+  dialog .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  dialog h3{margin-top:28px}
+  dialog dl{margin:10px 0 0}
+  dialog dl div{display:grid;grid-template-columns:2fr 3fr;gap:0 16px;padding:0 0 22px}
+  dialog dl .j{padding-bottom:0}   /* 같은 라이선스를 쓰는 것끼리 붙인다 */
+  dialog dd{margin:0;color:var(--soft)}
+  dialog a{color:var(--ink);text-underline-offset:3px}
 
-  .cta{text-align:center;padding-top:80px}
-  .cta h2{font-family:var(--mono);font-weight:100;font-style:italic;letter-spacing:normal;font-size:clamp(32px,5vw,56px);line-height:1.1;padding-left:0}
-
-  /* 푸터 — 여기서부터 좌우·아래는 모두 검정 */
-  footer{background:var(--black);color:rgba(252,251,248,.55);font-size:14px;padding:80px 0 max(96px,12vh)}
-  footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-  footer .logo{color:var(--offwhite);font-size:28px}
-
-  @media (max-width:1024px){
-    ol.steps{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:860px){
+    :root{--nav:50px;--S:14px}
+    .card .txt{--n:clamp(38px,10.2vw,72px);grid-template-columns:minmax(0,1fr);row-gap:18px}
+    .spec{grid-template-columns:minmax(0,1fr);gap:14px}
+    html[lang=ko]{--S:13px}
+    html[lang=en]{--L:min(44px,calc((100vw - 2*var(--pad))/8.4))}   /* 영문 제목의 정한 줄이 다시 꺾이지 않게 */
+    /* 좁은 화면의 머리 단추는 글자뿐 — KO | EN, APK. 고르지 않은 말은 옅게 */
+    .lang{border:0;align-items:center;margin-left:-8px}
+    .lang button{width:auto;height:44px;padding:0 8px}
+    .lang button+button{border:0}
+    .lang button+button::after{content:"";position:absolute;left:0;top:50%;height:12px;margin-top:-6px;border-left:1px solid var(--ink)}
+    .bar.lit .lang button+button::after{border-color:var(--light)}
+    .lang button[aria-pressed=true]::before{content:none}
+    .lang button[aria-pressed=false]{color:rgba(29,26,22,.6)}
+    .bar.lit .lang button[aria-pressed=false]{color:rgba(248,243,233,.55)}
+    .bar .go{margin-right:-8px}
+    .bar .go span:first-child{height:44px;padding:0 8px;border:0}
+    .bar .go span:last-child,.bar .go span::before{display:none}
+    .decide,.read,.folder,.phone,.know{grid-template-columns:minmax(0,1fr)}
+    .vis{aspect-ratio:16/10}
+    .decide .left{padding:0 0 56px}
+    .decide .stick{position:static}
+    .cards{padding-left:0}
+    .stage .dev{--w:min(66cqw,360px)}
+    .ph{--w:min(56cqw,260px)}
+    .guide{padding-top:0;gap:56px}
+    .folder .how{padding-bottom:0;gap:56px}
+    .know{gap:56px}
+    .answer{max-width:none;right:var(--pad)}
+    .open{height:360vh}
   }
-  @media (max-width:768px){
-    .split{grid-template-columns:minmax(0,1fr);gap:48px}
-    .split .shot{width:100%}
-    .pages{gap:6px}
-  }
-  @media (max-width:600px){
-    :root{--gap:64px;--optical:2px}
-    .title{padding:80px 0}
-    .wrap{padding:0 16px}
-    h2{font-size:36px;letter-spacing:-.9px}
-    ol.steps{grid-template-columns:minmax(0,1fr)}
-    .pages{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-    .phones{gap:10px}
-    .phones img{border-radius:8px}
-    nav .right{gap:10px}
+  @media (max-width:520px){
+    .spec dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card .txt{padding:22px 18px 28px;column-gap:14px}
+    .steps li{grid-template-columns:1.8em 1fr;row-gap:2px}
+    .steps span{grid-column:2}
+    .acts button{grid-template-columns:1fr 1.4em;row-gap:2px}
+    .acts span{grid-column:1;grid-row:2}
+    dialog{padding:20px}
+    dialog dl div{grid-template-columns:1fr}
+    dialog dl .j{padding-bottom:8px}
   }
   @media (prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    nav{transition:none}
+    .bar,.bar::before,.go span::before{transition:none}
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#decide" data-en="Skip to content">본문으로 건너뛰기</a>
 
-<nav id="gnb" aria-label="주 메뉴">
-  <div class="wrap">
-    <a class="logo" href="#top">30EBSE</a>
-    <div class="right">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
-        <span class="bar" aria-hidden="true"></span>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-      <a class="btn dark sm" href="https://github.com/marzipan2025/30EBSE/releases/download/v0.3.3/30EBSE-0.3.3.apk" data-apk data-en="Get APK">APK 받기</a>
-    </div>
+<header class="bar" id="bar">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
-</nav>
-
-<div class="cover" id="top">
-  <img src="img/hero.jpg" width="1980" height="1168" alt="책상 위 e-ink 기기에 30EBSE 목록 화면이 떠 있는 모습. 30EBSE — eBook by Sentence" data-en-alt="An e-ink device on a desk showing the 30EBSE list. 30EBSE — eBook by Sentence" fetchpriority="high">
-</div>
-
-<header class="title">
-  <div class="wrap">
-    <p class="lead reveal" data-en="One sentence per page.<br>An e-ink reader for slowly reading the texts you keep in a Google Drive folder.">한 쪽에 한 문장씩.<br>구글 드라이브 폴더에 넣어 둔 글을 e-ink 화면에서 천천히 읽는 리더.</p>
-    <div class="reveal d1">
-      <a class="btn dark lg" href="https://github.com/marzipan2025/30EBSE/releases/download/v0.3.3/30EBSE-0.3.3.apk" data-apk data-en="Get APK">APK 받기</a>
-      <p class="note" data-en="Android 11+ · No account, no sign-in · Free">Android 11 이상 · 계정·로그인 없음 · 무료</p>
-    </div>
-  </div>
+  <a class="name" href="#top" aria-label="30EBSE"><svg viewBox="186 179 106 152" aria-hidden="true"><path d="M290 181H250C208 181 187.500 208 187.500 235C187.500 256 203 265.500 234 265.500L220 330H227L257 187.500H282L252 330H259Z"/></svg></a>
+  <div class="get"><a class="go" id="apk" href="https://github.com/marzipan2025/30EBSE/releases/latest" aria-label="APK 받기" data-en-label="Get APK"><span>APK</span><span id="ver"></span></a></div>
 </header>
 
-<section id="reading">
-  <div class="wrap">
-    <p class="eyebrow">Reading</p>
-    <h2 data-en="One screen, one sentence.">한 화면에, 한 문장만.</h2>
-    <p class="intro" data-en="Even long texts feel light, one sentence at a time. A single sentence in the middle, the sentence number above, the time below. Nothing else.">긴 글도 한 문장씩 넘기면 가볍습니다. 화면 가운데 문장 하나, 위에는 문장 번호, 아래에는 시각. 그 밖에는 아무것도 없습니다.</p>
-    <div class="pages">
-      <figure><img class="shot" src="img/eink-1.jpg" width="758" height="1024" loading="lazy" alt="문장 하나가 가운데 있는 읽기 화면" data-en-alt="Reading screen with one sentence in the middle"><figcaption data-en="<b>Reading</b>Shows only the sentence number and time"><b>읽기</b>문장 번호와 시간만 표시</figcaption></figure>
-      <figure><img class="shot" src="img/eink-2.jpg" width="758" height="1024" loading="lazy" alt="위쪽 단추와 아래 진행 막대가 보이는 화면" data-en-alt="Screen with buttons on top and a progress bar below"><figcaption data-en="<b>UI</b>Appears when you tap the upper half of the screen"><b>UI</b>화면의 위쪽 절반을 누르면 보임</figcaption></figure>
-      <figure><img class="shot" src="img/eink-4.jpg" width="758" height="1024" loading="lazy" alt="문장 뒤로 큰 시계가 겹쳐 보이는 화면" data-en-alt="Screen with a large clock behind the sentence"><figcaption data-en="<b>E-ink reader</b>Screen refresh every 15 minutes"><b>e북 리더기</b>15분마다 화면 리프레시</figcaption></figure>
+<main>
+<section class="open" id="top">
+  <div class="pin" id="pin">
+    <div class="desk" id="desk" aria-hidden="true"><div class="dev"><div class="screen"><div class="n" id="edgeT"></div><div class="c" id="edgeB"></div></div></div></div>
+    <div class="sheet" id="sheet" aria-hidden="true"></div>
+
+    <div class="ask" id="ask">
+      <h1 data-en="One<br> sentence<br> at<br> a time?">독서를<br> 한 문장씩<br> 한다면?</h1>
     </div>
+    <p class="answer" id="answer" data-en="30EBSE is an e-ink reader<br>that grew out of that question.">30EBSE는 이 질문에서 시작한<br>e-ink 리더입니다.</p>
+
+    <p class="cap" id="cap1"></p>
+    <p class="cap" id="cap2" data-en="We take in<br> only one.">눈은<br> 그 중 하나만<br> 읽습니다.</p>
+    <p class="cap" id="cap3" data-en="Wouldn’t<br> one be<br> enough?">한 문장만 봐도<br> 되지 않을까요?</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap split">
+<section class="decide" id="decide">
+  <div class="left"><div class="stick">
+    <h2 data-en="One sentence,<br> five rules.">한 문장 규칙은<br> 다음과 같습니다.</h2>
+  </div></div>
+  <div class="cards">
+    <article class="card">
+      <div class="vis v-short" data-en="“Let’s go.”">“가자.”</div>
+      <div class="txt"><div class="num">1<small data-en="sentence">문장</small></div><div><h3 data-en="Every sentence gets its own page, however short.">아무리 짧은 문장이라도 한 페이지를 사용합니다.</h3><p data-en="Pages are made sentence by sentence, so even a very short one is given a full page.">문장 단위로 한 페이지를 보여주므로, 매우 짧은 문장에도 한 페이지를 할애합니다.</p></div></div>
+    </article>
+    <article class="card">
+      <div class="vis"><div class="v-four" data-en="<span>Either the well was very deep,</span><span>or she fell very slowly, for</span><span>she had plenty of time as she</span><span>went down to look about her</span><span>and to wonder what was going</span>"><span>밤중을 지난 무렵인지 죽은 듯이</span><span>고요한 속에서 짐승 같은</span><span>달의 숨소리가 손에 잡힐 듯이</span><span>들리며, 콩 포기와</span><span>옥수수 잎새가 한층</span></div></div>
+      <div class="txt"><div class="num">4<small data-en="lines">줄</small></div><div><h3 data-en="Long sentences run four lines at a time.">긴 문장은 네 줄까지만 표기합니다.</h3><p data-en="We set four lines as the most you can take in at a glance. In our test, no more than 23% of sentences ran past that.">한 눈에 파악 가능한 텍스트 길이는 4줄로 정했으며, 테스트 결과 네 줄을 넘는 경우는 23% 이내였습니다.</p></div></div>
+    </article>
+    <article class="card">
+      <div class="vis v-tap" aria-hidden="true"><div class="u"><span data-en="Controls">조작판</span></div><div class="p"><span data-en="Back">이전</span></div><div class="n"><span data-en="Next">다음</span></div></div>
+      <div class="txt"><div class="num">80:20</div><div><h3 data-en="Areas sized by how often they are used">조작 빈도에 따른 영역 구분</h3><p data-en="Tapping 80% of the lower part turns to the next page, and the upper part brings up the controls. You can also swipe right to go back a page.">디바이스 하단부의 80%를 다음 페이지에 할애하며, 위쪽은 페이지 UI를 보여줍니다. 우측으로 스와이프하여 이전 페이지로 돌아갈 수도 있습니다.</p></div></div>
+    </article>
+    <article class="card">
+      <div class="vis v-ui"><div class="top" aria-hidden="true"><b style="font-weight:300">↰</b><i>3</i><b style="font-weight:300">↩</b></div><span data-en="Down, down, down.">달은 지금 긴 산허리에 걸려 있다.</span><div class="band" aria-hidden="true"></div></div>
+      <div class="txt"><div class="num">5<small data-en="seconds">초</small></div><div><h3 data-en="The controls disappear after 5 seconds.">UI는 5초 내로 사라집니다.</h3><p data-en="Leave the screen alone and only the sentence, its number and the time remain, so the sentence has your attention.">손대지 않으면 문장과 번호, 시각만 표기함으로써 문장 자체에 집중하게 합니다.</p></div></div>
+    </article>
+    <article class="card">
+      <div class="vis v-clock"><div class="num" aria-hidden="true">10:45</div><span data-en="Would the fall never come to an end?">방울소리가 시원스럽게<br>딸랑딸랑 메밀 밭께로 흘러간다.</span></div>
+      <div class="txt"><div class="num">15<small data-en="minutes">분</small></div><div><h3 data-en="E-ink devices clear screen ghosting every 15 minutes.">E-ink 디바이스에선 화면 잔상을 15분마다 정리합니다.</h3><p data-en="Other devices show only the clock.">일반 디바이스에선 시계만 표기합니다.</p></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="read" id="read">
+  <div class="stage"><div class="dev">
+    <div class="screen" id="screen" role="group" aria-label="30EBSE 읽기 화면" data-en-label="30EBSE reading screen">
+      <div class="big num" id="big" aria-hidden="true"></div>
+      <div class="n" id="sn"></div>
+      <div class="s" id="st" aria-live="polite"></div>
+      <div class="c" id="sc"></div>
+      <button type="button" class="hit up" id="hUp" aria-label="조작판" data-en-label="Controls"></button>
+      <button type="button" class="hit pv" id="hPv" aria-label="이전 문장" data-en-label="Previous sentence"></button>
+      <button type="button" class="hit nx" id="hNx" aria-label="다음 문장" data-en-label="Next sentence"></button>
+      <div class="ui"><input type="range" id="seek" min="0" value="0" aria-label="읽는 자리" data-en-label="Reading position"></div>
+      <div class="flash" id="flash"></div>
+    </div>
+  </div></div>
+  <div class="guide">
     <div>
-      <p class="eyebrow">Library</p>
-      <h2 data-en="One folder<br>is your library.">폴더 하나가<br>곧 서재입니다.</h2>
-      <p class="intro" data-en="Make a folder in Google Drive and put what you want to read in it. Everything, subfolders included, appears in the list. New files come in by name only and download the moment you tap them. Your place is remembered for each text.">구글 드라이브에 폴더를 만들고 읽을 글을 넣으세요. 하위 폴더까지 모두 목록에 올라오고, 새로 넣은 파일은 이름만 들어왔다가 누르는 순간 받습니다. 읽던 자리는 글마다 기억합니다.</p>
-      <div class="formats">
-        <span data-en="Google Docs">구글 문서</span><span>pdf</span><span>docx</span><span>epub</span><span>txt</span><span>md</span><span>srt</span>
-      </div>
+      <h2 data-en="Try it out.">테스트 해보세요.</h2>
+      <p class="src" data-en="Tap the device just as you would in the app.<br>The text is from Alice’s Adventures in Wonderland by Lewis Carroll.">앱에서처럼 기기 화면을 누르면 됩니다.<br>글은 이효석의 「메밀꽃 필 무렵」 한 대목입니다.</p>
     </div>
-    <img class="shot" src="img/eink-list.jpg" width="758" height="1024" loading="lazy" alt="문서 목록 화면" data-en-alt="Document list screen">
+    <ul class="acts" id="acts">
+      <li><button type="button" data-act="nx"><b data-en="Next">다음</b><span data-en="The wide area at the bottom">화면 아래 넓은 자리</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-act="pv"><b data-en="Back">이전</b><span data-en="The narrow strip at the bottom left">아래 왼쪽 좁은 자리</span><i aria-hidden="true">←</i></button></li>
+      <li><button type="button" data-act="up"><b data-en="Controls">조작판</b><span data-en="Anywhere in the upper part. Gone after 5 seconds">화면 위쪽 어디든. 5초 뒤 사라집니다</span><i aria-hidden="true">○</i></button></li>
+      <li><button type="button" data-act="clock"><b data-en="Clock">시계</b><span data-en="Normally every 15 minutes. Tap to see it now">원래는 15분마다. 누르면 지금 봅니다</span><i aria-hidden="true">↩</i></button></li>
+    </ul>
   </div>
 </section>
 
-<section class="phone-zone" id="phone">
-  <div class="panel" id="panel">
-    <div class="wrap">
-      <p class="eyebrow">On your phone, too</p>
-      <h2 data-en="Black on your phone.">폰에서는 검은 화면으로.</h2>
-      <p class="intro" data-en="Made for e-ink devices, but it runs just the same on Android phones.">e-ink 기기를 두고 만들었지만, 안드로이드 폰에서도 그대로 돌아갑니다.</p>
-      <div class="phones">
-        <figure><img src="img/phone-splash.jpg" width="624" height="1400" loading="lazy" alt="검은 바탕에 문단 기호가 있는 시작 화면" data-en-alt="Start screen with a pilcrow on black"><figcaption data-en="Start">시작</figcaption></figure>
-        <figure><img src="img/phone-settings.jpg" width="624" height="1400" loading="lazy" alt="구글 드라이브 링크를 넣는 설정 화면" data-en-alt="Settings screen for the Google Drive link"><figcaption data-en="Settings — one folder link">설정 — 폴더 링크 하나</figcaption></figure>
-        <figure><img src="img/phone-empty.jpg" width="624" height="1400" loading="lazy" alt="빈 목록 화면" data-en-alt="Empty list screen"><figcaption data-en="List">목록</figcaption></figure>
-      </div>
+<section class="folder" id="folder">
+  <div class="how">
+    <div>
+      <h2 data-en="Your library is<br> a Drive folder.">구글 드라이브를<br> 폴더로 사용합니다.</h2>
+      <p data-en="It reads Google Docs, pdf, docx, epub, txt, md and srt, subfolders included.<br>Your place in each text is remembered. There is no account to make and nothing to sign in to.">구글 문서, pdf, docx, epub, txt, md, srt를 하위 폴더까지 읽습니다.<br>읽던 곳은 글마다 기억합니다. 계정을 만들거나 로그인할 일은 없습니다.</p>
     </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <p class="eyebrow">How to start</p>
-    <h2 data-en="Four steps to start.">시작은 네 단계.</h2>
     <ol class="steps">
-      <li><b data-en="Install the APK">APK 설치</b><span data-en="Tap Get APK and install it. The app lets you know when an update is available.">APK 받기를 눌러 받아 설치합니다. 업데이트가 있으면 앱이 알려 줍니다.</span></li>
-      <li><b data-en="Make a folder">폴더 만들기</b><span data-en="Create a folder in your own Google Drive and put what you want to read in it.">자신의 구글 드라이브 안에 폴더를 만들고 읽을 글을 넣습니다.</span></li>
-      <li><b data-en="Share by link">링크로 공유</b><span data-en="Set the folder’s sharing to “Anyone with the link” and copy the link.">폴더 공유를 “링크가 있는 모든 사용자”로 바꾸고 링크를 복사합니다.</span></li>
-      <li><b data-en="Paste">붙여넣기</b><span data-en="Enter the copied link in the app’s settings, and you’re done.">복사한 링크를 앱의 설정 창에 입력하면 끝.</span></li>
+      <li><i>1</i><b data-en="Install">설치</b><span data-en="Get the APK and install it. The app tells you when there is an update.">APK를 받아 설치합니다. 업데이트는 앱이 알려 줍니다.</span></li>
+      <li><i>2</i><b data-en="Make a folder">폴더 만들기</b><span data-en="Put what you want to read in a Google Drive folder.">구글 드라이브 폴더에 읽을 글을 넣습니다.</span></li>
+      <li><i>3</i><b data-en="Share the link">링크로 공유</b><span data-en="Set sharing to “Anyone with the link” and copy the link.">공유를 “링크가 있는 모든 사용자”로 바꾸고 링크를 복사합니다.</span></li>
+      <li><i>4</i><b data-en="Paste">붙여넣기</b><span data-en="Tap ○ in the app, paste the link and tap Save.">앱의 ○를 눌러 링크를 넣고 Save를 누릅니다.</span></li>
     </ol>
   </div>
+  <div class="stage"><div class="dev"><div class="screen" role="img" aria-label="폴더 안의 글이 줄지어 있는 목록 화면" data-en-label="List screen showing the texts in the folder"><div class="lib" data-lib="8"></div></div></div></div>
 </section>
 
-<section id="faq" class="faq">
-  <div class="wrap">
-    <p class="eyebrow">FAQ</p>
-    <h2 data-en="Good to know">알아 두면 좋은 것</h2>
-    <dl>
-      <dt data-en="Why is there no sign-in?">로그인이 왜 필요 없나요?</dt>
-      <dd data-en="It only reads a folder shared by link. Keep in mind that anyone who knows the folder’s link can see the files in it.">링크로 공유된 폴더를 읽기만 하기 때문입니다. 다만 공유된 폴더는 그 주소를 아는 사람이라면 누구나 파일을 볼 수 있으니 주의하세요.</dd>
-      <dt data-en="Which devices does it run on?">어떤 기기에서 되나요?</dt>
-      <dd data-en="Android 11 or later. Tuned on a Boox Poke4 Lite (e-ink) and a Nothing Phone (2a). It isn’t on the Play Store.">Android 11 이상. Boox Poke4 Lite(e-ink)와 Nothing Phone (2a)에서 다듬었습니다. Play 스토어에는 없습니다.</dd>
-      <dt data-en="The app stops on my Boox.">Boox에서 앱이 멈춰요.</dt>
-      <dd data-en="Boox freezes newly installed apps automatically. Turn off <code>Automatically enable freezing after installing an app</code> under Settings → Apps → ❄.">Boox는 새로 설치한 앱을 자동으로 동결합니다. 설정 → 앱 → ❄ 에서 <code>Automatically enable freezing after installing an app</code>을 꺼 두세요.</dd>
-      <dt data-en="What about work or school accounts?">회사·학교 계정 폴더는요?</dt>
-      <dd data-en="Your admin may have blocked link sharing. Folders shared only with specific people can’t be read either.">관리자가 링크 공유를 막아 두었을 수 있습니다. “특정 사용자에게만 공유”한 폴더도 읽을 수 없습니다.</dd>
-    </dl>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap">
-    <h2>One sentence at a time.</h2>
-    <div style="margin-top:32px">
-      <a class="btn dark lg" href="https://github.com/marzipan2025/30EBSE/releases/download/v0.3.3/30EBSE-0.3.3.apk" data-apk data-en="Get APK">APK 받기</a>
+<section class="phone" id="phone" data-lit>
+  <div class="stage"><div class="ph"><div class="cam"></div>
+    <div class="scr" id="phone-scr">
+      <div class="pg on" data-pg="read"><div class="n" id="pn"></div><div class="s" id="pt" aria-live="polite"></div><div class="c" data-now></div></div>
+      <div class="pg" data-pg="list"><div class="lib" data-lib="11"></div></div>
+      <div class="pg" data-pg="set"><div class="set"><div class="hd"><b style="font-weight:300">↰</b><i>Settings</i><b style="font-weight:300">Save</b></div><div>Google Drive URL</div><div class="f" data-en="Shared folder URL">구글 드라이브 공유 폴더 URL</div></div></div>
+      <div class="pg" data-pg="pic"><div class="n">6</div><img src="img/foucault.svg" width="300" height="300" alt="Michel Foucault, 1974"><div class="c" data-now></div></div>
+      <div class="pg" data-pg="clock"><div class="big num" data-now></div><div class="s" data-en="Down, down, down.">달은 지금 긴 산허리에 걸려 있다.</div></div>
+      <button type="button" class="tap" id="ptap" aria-label="다음 문장" data-en-label="Next sentence"></button>
+    </div></div></div>
+  <div class="guide">
+    <div>
+      <h2 data-en="On a phone, the page turns black">폰에서는 바탕이 검어집니다</h2>
+      <p class="src" data-en="The app notices a glowing screen and switches to white text on black. There is nothing to set. Any phone with Android 11 or later will do.">빛나는 화면이면 앱이 알아서 검은 바탕에 흰 글자로 바꿉니다. 따로 고를 것은 없습니다. 안드로이드 11 이상이면 됩니다.</p>
     </div>
+    <ul class="acts" id="pacts">
+      <li><button type="button" data-to="read" aria-pressed="true"><b data-en="Reading">읽기</b><span data-en="Still one sentence, with the same places to tap">폰에서도 한 문장. 누르는 자리도 같습니다</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="list" aria-pressed="false"><b data-en="List">목록</b><span data-en="Add the same folder link and the same texts appear">같은 폴더 링크를 넣으면 같은 글이 보입니다</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="set" aria-pressed="false"><b data-en="Settings">설정</b><span data-en="One folder link is all it asks for">폴더 링크 하나만 넣습니다</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="pic" aria-pressed="false"><b data-en="Pictures">사진</b><span data-en="Pictures in an epub are not inverted">epub 속 사진은 뒤집지 않고 그대로 보여 줍니다</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="clock" aria-pressed="false"><b data-en="Clock">시계</b><span data-en="Drifts by every 15 minutes, with no screen flash">15분마다 지나갑니다. 화면은 깜빡이지 않습니다</span><i aria-hidden="true">→</i></button></li>
+    </ul>
   </div>
 </section>
+
+<section class="know" id="faq">
+  <h2 data-en="Before you install">설치하기 전에</h2>
+  <dl>
+    <div><dt data-en="Can others see my folder?">다른 사람이 내 폴더를 볼 수 있나요?</dt>
+      <dd data-en="Yes, anyone who knows the link can. Put in only what you don’t mind being public.">링크를 아는 사람은 볼 수 있습니다. 공개돼도 괜찮은 글만 넣어 주세요.</dd></div>
+    <div><dt data-en="Which devices does it run on?">어떤 기기에서 되나요?</dt>
+      <dd data-en="Android 11 or later. It was tuned on a Boox Poke4 Lite and a Nothing Phone (2a). It isn’t on the Play Store.">Android 11 이상에서 됩니다. Boox Poke4 Lite와 Nothing Phone (2a)에서 다듬었습니다. Play 스토어에는 없습니다.</dd></div>
+    <div><dt data-en="The app stops on my Boox">Boox에서 앱이 멈춰요</dt>
+      <dd data-en="Boox freezes new apps automatically. Under Settings → Apps → ❄, turn off <em>Automatically enable freezing after installing an app</em>.">Boox는 새로 설치한 앱을 자동으로 얼립니다. 설정 → 앱 → ❄에서 <em>Automatically enable freezing after installing an app</em>을 꺼 주세요.</dd></div>
+    <div><dt data-en="My work or school folder won’t open">회사나 학교 계정 폴더가 안 열려요</dt>
+      <dd data-en="Your admin may have blocked link sharing. Folders shared only with specific people can’t be read either.">관리자가 링크 공유를 막아 두었을 수 있습니다. 특정 사용자에게만 공유한 폴더도 읽을 수 없습니다.</dd></div>
+  </dl>
+</section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <span class="logo">30EBSE</span>
-    <span>eBook by Sentence · Android 11+</span>
+  <p class="giant num" aria-hidden="true">30EBSE</p>
+  <div class="spec">
+    <h3>Spec</h3>
+    <dl>
+      <div><dt data-en="Version">버전</dt><dd id="spVer">—</dd></div>
+      <div><dt data-en="Released">나온 날</dt><dd id="spDay">—</dd></div>
+      <div><dt data-en="Size">크기</dt><dd id="spSize">—</dd></div>
+      <div><dt data-en="Requires">기기</dt><dd data-en="Android 11 or later">Android 11 이상</dd></div>
+      <div><dt data-en="Price">값</dt><dd data-en="Free">무료</dd></div>
+      <div><dt data-en="Sign-in">로그인</dt><dd data-en="None">없음</dd></div>
+    </dl>
+  </div>
+  <div class="end label">
+    <a href="https://www.panopt.net/" target="_blank" rel="noopener">panopt.net</a>
+    <button type="button" id="licOpen" aria-haspopup="dialog" data-en="Licenses">라이선스</button>
   </div>
 </footer>
 
+<dialog id="lic" aria-labelledby="licT">
+  <div class="hd"><h2 id="licT" data-en="Licenses">라이선스</h2><button type="button" id="licClose">Close</button></div>
+  <p>30EBSE © artbrain</p>
+  <h3 data-en="In the app">앱</h3>
+  <dl>
+    <div class="j"><dt>에이투지체 (A2Z)</dt><dd>© 2026 PT&amp;</dd></div>
+    <div><dt>Geist Mono</dt><dd>© 2024 The Geist Project Authors<br><a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
+    <div class="j"><dt>PdfBox-Android</dt><dd>© Tom Roush and contributors</dd></div>
+    <div class="j"><dt>OkHttp</dt><dd>© Square, Inc.</dd></div>
+    <div class="j"><dt>AndroidX</dt><dd>© The Android Open Source Project</dd></div>
+    <div><dt>Kotlin Coroutines</dt><dd>© JetBrains s.r.o. and contributors<br><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a></dd></div>
+    <div><dt>juniversalchardet</dt><dd><a href="https://github.com/albfernandez/juniversalchardet" target="_blank" rel="noopener" data-en="Source code">소스 코드</a><br><a href="https://www.mozilla.org/en-US/MPL/1.1/" target="_blank" rel="noopener">Mozilla Public License 1.1</a></dd></div>
+  </dl>
+  <h3 data-en="On this page">이 페이지</h3>
+  <dl>
+    <div><dt data-en="A2Z">에이투지체</dt><dd>© 2026 PT&amp;<br><a href="font/OFL-a2z.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
+    <div><dt data-en="Kakao Small Sans">카카오 작은글씨</dt><dd>© 2024 The Kakao Small Sans Project Authors<br><a href="font/OFL-kakao-small-sans.txt" target="_blank">SIL Open Font License 1.1</a></dd></div>
+    <div><dt>Geist Mono</dt><dd>© 2024 The Geist Project Authors<br><a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
+    <div><dt data-en="Sample texts">예시 글</dt><dd data-en="Alice’s Adventures in Wonderland, Lewis Carroll. Public domain.">이효석 「메밀꽃 필 무렵」. 저작권 보호 기간이 끝난 글입니다.</dd></div>
+    <div><dt data-en="Photo on the phone">폰 화면의 사진</dt><dd>Michel Foucault, 1974. Arquivo Nacional (Brasil)<br><a href="https://commons.wikimedia.org/wiki/File:Michel_Foucault_1974_Brasil.jpg" target="_blank" rel="noopener">Public domain</a></dd></div>
+  </dl>
+</dialog>
+
 <script>
-  /* ---- APK 받기: 페이지 이동 없이 최신 APK 파일을 바로 받는다 ----
-     버튼에는 현재 판(v0.3.3)의 파일 주소가 박혀 있고, 열릴 때 GitHub 에 가장 최근 릴리스를 물어
-     그 APK 주소로 바꿔 끼운다. 물어보기에 실패해도 박힌 주소로 받아진다. */
-  fetch('https://api.github.com/repos/marzipan2025/30EBSE/releases/latest')
-    .then(r => r.ok ? r.json() : null)
-    .then(rel => {
-      const apk = rel && (rel.assets || []).find(a => /\.apk$/i.test(a.name));
-      if (apk) document.querySelectorAll('[data-apk]').forEach(a => a.href = apk.browser_download_url);
-    })
-    .catch(() => {});
+  const $ = id => document.getElementById(id);
+  const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+  const span = (p,a,b) => clamp((p-a)/(b-a));
+  const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ---- APK 받기 — 08FOSE 페이지처럼 깃허브의 최신 릴리스를 따라간다 ----
+     새 릴리스를 올리면 이 파일을 고치지 않아도 링크와 버전이 바뀐다. APK 이름에는 버전이 들어 있어
+     고정 주소를 쓸 수 없으므로, 읽지 못하면(오프라인·API 한도) HTML 에 적힌 최신 릴리스 쪽으로 보낸다. */
+  (async () => {
+    try {
+      const res = await fetch('https://api.github.com/repos/marzipan2025/30EBSE/releases/latest', {signal:AbortSignal.timeout(6000)});
+      if (!res.ok) return;
+      const {tag_name, published_at, assets} = await res.json();
+      const apk = assets.find(a => /\.apk$/i.test(a.name) && a.state === 'uploaded' && a.size > 0);
+      if (!apk || !tag_name) return;
+      $('apk').href = apk.browser_download_url;
+      $('ver').textContent = $('spVer').textContent = tag_name.replace(/^v/, '');
+      const day = new Date(published_at), two = n => String(n).padStart(2,'0');
+      $('spDay').textContent = `${day.getFullYear()}-${two(day.getMonth()+1)}-${two(day.getDate())}`;
+      $('spSize').textContent = (apk.size/1e6).toFixed(1)+' MB';
+    } catch(e) {}
+    finally { if (!$('ver').textContent) $('ver').textContent = '↓'; }
+  })();
+
+  /* ---- 글: 둘 다 저작권이 끝난 작품. 문단 > 문장. keep = 첫 화면에서 끝까지 남는 문장 ---- */
+  const TEXT = {
+    ko:{keep:4, max:70, tail:7, doc:[
+      ['이지러는 졌으나 보름을 갓 지난 달은 부드러운 빛을 흔붓이 흘리고 있다.','대화까지는 팔십 리의 밤길, 고개를 둘이나 넘고 개울을 하나 건너고 벌판과 산길을 걸어야 된다.','달은 지금 긴 산허리에 걸려 있다.'],
+      ['밤중을 지난 무렵인지 죽은 듯이 고요한 속에서 짐승 같은 달의 숨소리가 손에 잡힐 듯이 들리며, 콩 포기와 옥수수 잎새가 한층 달에 푸르게 젖었다.','산허리는 온통 메밀 밭이어서 피기 시작한 꽃이 소금을 뿌린 듯이 흐붓한 달빛에 숨이 막힐 지경이다.','붉은 대공이 향기같이 애잔하고 나귀들의 걸음도 시원하다.'],
+      ['길이 좁은 까닭에 세 사람은 나귀를 타고 외줄로 늘어섰다.','방울소리가 시원스럽게 딸랑딸랑 메밀 밭께로 흘러간다.','앞장선 허 생원의 이야기 소리는 꽁무니에 선 동이에게는 확적히는 안 들렸으나, 그는 그대로 개운한 제멋에 적적하지는 않았다.']]},
+    en:{keep:0, max:112, tail:16, doc:[
+      ['In another moment down went Alice after it, never once considering how in the world she was to get out again.'],
+      ['The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.'],
+      ['Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next.','First, she tried to look down and make out what she was coming to, but it was too dark to see anything; then she looked at the sides of the well, and noticed that they were filled with cupboards and book-shelves; here and there she saw maps and pictures hung upon pegs.']]}
+  };
+  const COUNT = {ko:['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'], en:['','one','two','three','four','five','six','seven','eight','nine','ten']};
+  const META = {
+    ko:{title:'30EBSE — 독서를 한 문장씩 한다면?', desc:'한 쪽에 문장 하나만 놓는 e-ink 리더. 구글 드라이브 폴더에 넣어 둔 글을 로그인 없이 읽습니다.', cap:n=>`책 한 쪽을 펴면<br> ${n} 문장이<br> 한꺼번에 보입니다.`},
+    en:{title:'30EBSE — One sentence at a time?', desc:'An e-ink reader that puts a single sentence on each page. It reads the texts in your Google Drive folder, no sign-in.', cap:n=>`${n[0].toUpperCase()+n.slice(1)}<br> sentences<br> all<br> at once.`}
+  };
+  let lang = 'ko';
+  const now = () => { const d = new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+
+  /* ---- 첫 화면 ----
+     기기는 .dev 로 그린다. 화면이 몸체에서 차지하는 비율은 CSS 의 .dev .screen 과 맞춘다. */
+  const DEV = {ar:740/1055, w:.838, h:.796};
+  const sheet = $('sheet'), desk = $('desk'), open = $('top');
+  let others = [], words = [], G = null;
+
+  function buildSheet(){
+    const T = TEXT[lang]; let i = 0; words = [];
+    sheet.innerHTML = '';
+    T.doc.forEach(par => {
+      const p = document.createElement('p');
+      par.forEach(s => {
+        const el = document.createElement('span');
+        if (i === T.keep) { el.className = 'keep'; el.innerHTML = s.split(' ').map(w => `<span>${w}</span>`).join(' '); }
+        else { el.className = 'other'; el.textContent = s; }
+        p.append(el, ' '); i++;
+      });
+      sheet.append(p);
+    });
+    const kept = T.doc.flat()[T.keep];
+    const solo = document.createElement('p');
+    solo.className = 'solo';
+    solo.innerHTML = kept.split(' ').map(w => `<span>${w}</span>`).join(' ');
+    sheet.append(solo);
+    others = [...sheet.querySelectorAll('.other')];
+    $('cap1').innerHTML = META[lang].cap(COUNT[lang][i]);
+    $('edgeT').textContent = T.keep+1;
+    measure();
+  }
+
+  function measure(){
+    const vw = innerWidth, vh = $('pin').clientHeight;
+    const wide = vw > 860, ask = $('ask'), h1 = ask.firstElementChild, line = parseFloat(getComputedStyle(h1).lineHeight);
+    /* 큰 글은 머리띠 바로 아래. 줄 상자가 아니라 글자 윗끝이 36px 에 오도록 첫 낱말의 높이를 잰다 */
+    const topOf = el => {
+      const mark = document.createElement('i'); mark.style.cssText = 'display:inline-block;width:0;height:0'; el.prepend(mark);
+      const base = mark.getBoundingClientRect().bottom - el.getBoundingClientRect().top; mark.remove();
+      const cs = getComputedStyle(el), pen = document.createElement('canvas').getContext('2d');
+      pen.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      return $('bar').offsetHeight + 36 - (base - pen.measureText(el.textContent.trim().split(/\s/)[0]).actualBoundingBoxAscent);
+    };
+    const at = topOf(h1), capAt = topOf($('cap1'));
+    ask.style.top = at+'px';
+    ['cap1','cap2','cap3'].forEach(id => $(id).style.top = capAt+'px');
+    /* 기기는 머리띠를 뺀 화면의 한가운데. 윗변이 제목 첫 줄을 지나는 크기로 하되, 왼쪽 아래 글과 닿을 폭이면 그 위까지만 */
+    const nav = $('bar').offsetHeight, mid = nav + (vh-nav)/2, ans = $('answer');
+    let W = Math.min(vw*(wide ? .7 : .76), 2*(mid-at-line*.5)*DEV.ar);
+    if ((vw-W)/2 < ans.offsetLeft+ans.offsetWidth+16) W = Math.min(W, 2*(ans.offsetTop-10-mid)*DEV.ar);
+    W = Math.max(120, W);
+    const H = W/DEV.ar;
+    desk.style.setProperty('--w', W+'px');
+    /* 책 한 쪽은 늘 같은 폭으로 짜고 기기 화면에 맞춰 줄인다. 홀로 남는 문장은 화면 폭에 견준 크기로 */
+    const sw = W*DEV.w, sh = H*DEV.h, w = sheet.offsetWidth, h = sheet.offsetHeight, s = Math.min(sw*.78/w, sh*.82/h);
+    const cx = vw/2, cy = mid - H*.045;
+    const fs = lang === 'en' ? Math.max(10, sw*.0344) : Math.max(10.4, sw*.04);
+    sheet.style.setProperty('--sf', fs/s+'px');
+    sheet.style.setProperty('--sw', Math.max(sw*.624, Math.min(sw*.78, fs*16.2))/s+'px');   /* 좁은 화면에서도 네 줄 안에 들도록 */
+    desk.style.transform = `translate(${cx}px,${cy}px)`;
+    const place = `translate(${cx-w*s/2}px,${cy-h*s/2}px) scale(${s})`;
+    G = true;
+    /* 남는 문장의 낱말마다 책 속 자리(a)와 홀로 선 자리(b)를 재어 둔다 */
+    sheet.querySelectorAll('.fly').forEach(e => e.remove());
+    sheet.style.transform = 'none';
+    const o = sheet.getBoundingClientRect();
+    const box = q => [...sheet.querySelectorAll(q+' > span')].map(e => { const r = e.getBoundingClientRect(), f = parseFloat(getComputedStyle(e).fontSize); return {x:r.left-o.left, y:r.top-o.top+(r.height-f)/2, f, ls:(parseFloat(getComputedStyle(e).letterSpacing) || 0)/f, t:e.textContent}; });
+    const a = box('.keep'), b = box('.solo');
+    sheet.style.transform = place;
+    /* 줄이 바뀌는 낱말은 옮겨 가는 동안 옅어진다 — 다른 낱말 위를 지나가지 않게 */
+    const row = l => { let n = 0; return l.map((q,i) => i && q.y-l[i-1].y > q.f*.5 ? ++n : n); }, ra = row(a), rb = row(b);
+    words = a.map((from,i) => { const e = document.createElement('span'); e.className = 'fly'; e.textContent = from.t; e.style.fontSize = b[i].f+'px'; sheet.append(e); return {e, a:from, b:b[i], hop:ra[i] !== rb[i]}; });
+    sheet.style.visibility = 'visible';
+    sheet.querySelectorAll('.solo').forEach(e => e.style.visibility = 'hidden');
+  }
+
+  function draw(p){
+    if (!G) return;
+    const q = calm ? (p<.42?0:1) : span(p, .42, .54);
+    others.forEach(e => e.style.opacity = 1-q);
+    const m = calm ? (p<.66?0:1) : ease(span(p, .58, .78));
+    words.forEach(({e,a,b,hop}) => {
+      e.style.transform = `translate(${a.x+(b.x-a.x)*m}px,${a.y+(b.y-a.y)*m}px) scale(${(a.f+(b.f-a.f)*m)/b.f})`;
+      e.style.letterSpacing = a.ls+(b.ls-a.ls)*m+'em';
+      e.style.opacity = hop ? clamp(Math.abs(2*m-1)*1.6-.6) : 1;
+    });
+    const e1 = span(p,.76,.84); $('edgeT').style.opacity = e1; $('edgeB').style.opacity = e1;
+    const out = 1-span(p,.04,.13);   /* 앞 글이 다 사라진 뒤 같은 자리에 다음 글이 나온다 */
+    const c1 = Math.min(span(p,.14,.20), 1-span(p,.34,.39));
+    sheet.style.opacity = 1-.76*out-.5*c1;   /* 큰 글이 위에 떠 있는 동안 책 글은 옅게 */
+    ['ask','answer'].forEach(id => { $(id).style.opacity = out; $(id).style.visibility = out ? '' : 'hidden'; });
+    $('cap1').style.opacity = c1;
+    $('cap2').style.opacity = Math.min(span(p,.40,.46), 1-span(p,.60,.65));
+    $('cap3').style.opacity = span(p,.66,.72);
+  }
+
+  let P = 0, goal = 0, raf = 0;
+  const target = () => clamp((scrollY-open.offsetTop)/(open.offsetHeight-innerHeight));
+  function tick(){
+    P += (goal-P)*(calm ? 1 : .2);
+    if (Math.abs(goal-P) < .0004) P = goal;
+    draw(P); theme();
+    raf = P === goal ? 0 : requestAnimationFrame(tick);
+  }
+  const lit = [...document.querySelectorAll('[data-lit]')];
+  function theme(){
+    if (!G) return;
+    const y = 32, dark = lit.some(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    $('bar').classList.toggle('lit', dark);
+  }
+  addEventListener('scroll', () => { goal = target(); if (!raf) raf = requestAnimationFrame(tick); }, {passive:true});
+  addEventListener('resize', () => { measure(); goal = P = target(); draw(P); theme(); });
+
+  /* ---- 읽어 보기 ---- */
+  const screen = $('screen'), seek = $('seek');
+  let pages = [], at = 0, uiT = 0, busy = false;
+  /* 넘치는 문장은 쉼표처럼 뜻이 끊기는 자리에서 먼저 나누고, 짧은 꼬리는 앞 쪽에 붙인다 — 앱과 같은 규칙 */
+  function split(s, max, tail){
+    const out = [];
+    while (s.length > max+tail) {
+      const head = s.slice(0, max+1);
+      let cut = Math.max(head.lastIndexOf(', '), head.lastIndexOf('; '))+1;
+      if (cut < max*.3) cut = head.lastIndexOf(' ');
+      out.push(s.slice(0,cut).trim()); s = s.slice(cut).trim();
+    }
+    return out.concat(s);
+  }
+  function show(i){
+    at = clamp(i, 0, pages.length-1);
+    $('st').textContent = pages[at]; $('sn').textContent = at+1;
+    seek.value = at; seek.style.setProperty('--f', at/(pages.length-1)*100+'%');
+  }
+  function ui(on){ clearTimeout(uiT); screen.classList.toggle('ui-on', on); if (on) uiT = setTimeout(() => ui(false), 5000); }
+  function chime(){
+    if (busy) return; busy = true;
+    $('big').textContent = now(); $('big').classList.add('on');
+    setTimeout(() => {
+      $('big').classList.remove('on');
+      if (calm) { busy = false; return; }
+      setTimeout(() => { $('flash').classList.add('on'); setTimeout(() => { $('flash').classList.remove('on'); busy = false; }, 140); }, 100);
+    }, 1500);
+  }
+  const act = {nx:() => show(at === pages.length-1 ? 0 : at+1), pv:() => show(at-1), up:() => ui(!screen.classList.contains('ui-on')), clock:chime};
+  $('hNx').onclick = act.nx; $('hPv').onclick = act.pv; $('hUp').onclick = act.up;
+  seek.oninput = () => { show(+seek.value); ui(true); };
+  screen.addEventListener('keydown', e => {
+    if (e.target === seek) return;
+    if (e.key === 'ArrowRight') act.nx(); else if (e.key === 'ArrowLeft') act.pv();
+  });
+  const zone = {nx:$('hNx'), pv:$('hPv'), up:$('hUp')};
+  $('acts').querySelectorAll('button').forEach(b => {
+    const z = zone[b.dataset.act];
+    b.onclick = () => act[b.dataset.act]();
+    if (z) { const on = v => () => z.classList.toggle('show', v);
+      b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && on(true)()); b.addEventListener('pointerleave', on(false));
+      b.addEventListener('focus', () => b.matches(':focus-visible') && on(true)()); b.addEventListener('blur', on(false)); }
+  });
+  let last = '';
+  function clock(){ const t = now(); if (t === last) return;
+    if (last && +t.slice(3) % 15 === 0) chime();
+    last = t; $('sc').textContent = t; $('edgeB').textContent = t; document.querySelectorAll('[data-now]').forEach(e => e.textContent = t); }
+  clock(); setInterval(clock, 1000);
+
+  /* ---- 폰 ---- */
+  let pat = 0;
+  const pshow = i => { pat = (i+pages.length)%pages.length; $('pt').textContent = pages[pat]; $('pn').textContent = pat+1; };
+  function pgo(k){
+    document.querySelectorAll('.pg').forEach(e => e.classList.toggle('on', e.dataset.pg === k));
+    $('pacts').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.to === k));
+  }
+  $('pacts').querySelectorAll('button').forEach(b => b.onclick = () => pgo(b.dataset.to));
+  $('ptap').onclick = () => document.querySelector('.pg.on').dataset.pg === 'read' ? pshow(pat+1) : pgo('read');
+
+  /* ---- 목록 화면: [이름, 무게(10KB 단위)]. 무게가 없으면 아직 받지 않은 글이라 흐리다 ---- */
+  const LIB = {
+    ko:[['메밀꽃 필 무렵',4],['운수 좋은 날.txt',3],['날개',7],['동백꽃.docx',3],['독서 노트',12],['감자.txt',2],['벙어리 삼룡이',5],['배따라기.pdf',9],['봄봄'],['회의록 12월'],['산골 나그네.txt']],
+    en:[['Alice’s Adventures in Wonderland',17],['Frankenstein.txt',44],['Walden',65],['The Time Machine.pdf',20],['Reading notes',12],['Dubliners.docx',39],['Jane Eyre',108],['Emma.txt',90],['Dracula'],['Minutes, December'],['Persuasion.txt']]
+  };
+  function lists(){
+    document.querySelectorAll('[data-lib]').forEach(el => {
+      const rows = LIB[lang].slice(0, +el.dataset.lib);
+      el.innerHTML = '<div class="hd"><span>30EBSE</span><i>○</i><b>↩</b></div>'
+        + rows.map(([t,w]) => `<div class="${w ? '' : 'off'}"><span class="t">${t}</span><i>${w || ''}</i><b>${w ? '×' : ''}</b></div>`).join('')
+        + '<div class="ft"><span>←</span><i>1/4</i><b>→</b></div>';
+    });
+  }
+
+  /* ---- 라이선스 ---- */
+  $('licOpen').onclick = () => $('lic').showModal();
+  $('licClose').onclick = () => $('lic').close();
+  $('lic').onclick = e => { if (e.target === $('lic')) $('lic').close(); };   /* 창 바깥을 눌러도 닫힌다 */
 
   /* ---- KO / EN ---- */
-  const META = {
-    ko:{title:'30EBSE — eBook by Sentence', desc:'한 쪽에 한 문장씩 읽는 e-ink 리더. 구글 드라이브 폴더 하나에 글을 넣으면 끝 — 로그인 없음.', nav:'주 메뉴'},
-    en:{title:'30EBSE — eBook by Sentence', desc:'An e-ink reader that shows one sentence per page. Put your texts in one Google Drive folder — no sign-in.', nav:'Main menu'}
-  };
+  /* 처음은 한글이다. 본문에 한글이 적혀 있고 영어는 data-en 에 있다 */
   document.querySelectorAll('[data-en]').forEach(el => el.dataset.ko = el.innerHTML);
-  document.querySelectorAll('[data-en-alt]').forEach(el => el.dataset.koAlt = el.alt);
-
-  function setLang(lang){
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-en]').forEach(el => el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.ko);
-    document.querySelectorAll('[data-en-alt]').forEach(el => el.alt = lang === 'en' ? el.dataset.enAlt : el.dataset.koAlt);
-    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-    document.title = META[lang].title;
-    document.querySelector('meta[name=description]').content = META[lang].desc;
-    document.getElementById('gnb').setAttribute('aria-label', META[lang].nav);
-    try { localStorage.setItem('lang', lang); } catch(e) {}
+  document.querySelectorAll('[data-en-label]').forEach(el => el.dataset.koLabel = el.getAttribute('aria-label'));
+  function setLang(l, save){
+    lang = l; const en = l === 'en';
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-en]').forEach(el => el.innerHTML = en ? el.dataset.en : el.dataset.ko);
+    document.querySelectorAll('[data-en-label]').forEach(el => el.setAttribute('aria-label', en ? el.dataset.enLabel : el.dataset.koLabel));
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    document.title = META[l].title;
+    document.querySelector('meta[name=description]').content = META[l].desc;
+    pages = TEXT[l].doc.flat().flatMap(s => split(s, TEXT[l].max, TEXT[l].tail));
+    seek.max = pages.length-1; show(0); pshow(lang === 'en' ? 0 : 2); lists();
+    buildSheet(); goal = P = target(); draw(P); theme();
+    if (save) try { localStorage.setItem('lang', l); } catch(e) {}
   }
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang, true));
   let start = new URLSearchParams(location.search).get('lang');
-  if (!start) { try { start = localStorage.getItem('lang'); } catch(e) {} }
-  if (start === 'en') setLang('en');
-
-  /* ---- GNB: 첫 화면을 지나면 내려오고, 폰 구역 색면 위에서는 반전 ---- */
-  const gnb = document.getElementById('gnb');
-  const cover = document.querySelector('.cover');
-  const panel = document.getElementById('panel');
-  function onScroll(){
-    gnb.classList.toggle('on', scrollY > cover.offsetHeight - 60);
-    const r = panel.getBoundingClientRect();
-    gnb.classList.toggle('inv', r.top <= 30 && r.bottom >= 30);
-  }
-  addEventListener('scroll', onScroll, {passive:true});
-  addEventListener('resize', onScroll);
-  onScroll();
-
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {threshold:.2}) : null;
-  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  if (!start) try { start = localStorage.getItem('lang'); } catch(e) {}
+  setLang(start === 'en' ? 'en' : 'ko');
+  document.fonts.ready.then(() => { measure(); draw(P); });
 </script>
 </body>
 </html>
