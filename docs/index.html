@@ -46,6 +46,7 @@
     --soft:#5a5348;
     --line:rgba(29,26,22,.22);
     --edge:rgba(29,26,22,.5);
+    --dot:rgba(29,26,22,.44);
     --light:var(--paper);
     --light-soft:rgba(248,243,233,.7);
     --light-line:rgba(248,243,233,.26);
@@ -133,6 +134,7 @@
   .open{height:380vh;position:relative;background:var(--paper)}
   .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper);color:var(--ink)}
   .desk{position:absolute;left:0;top:0;width:0;height:0}
+  .table{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}   /* 기기 둘레의 책상 — 점으로만 그린다 */
 
   /* 그린 기기 — e-ink 리더. 폭(--w) 하나로 전체가 정해진다 */
   .dev{position:relative;width:var(--w);aspect-ratio:740/1055;border-radius:calc(var(--w)*.045);background:var(--paper);box-shadow:0 0 0 1px var(--edge),0 calc(var(--w)*.07) calc(var(--w)*.14) rgba(48,38,30,.05),0 calc(var(--w)*.18) calc(var(--w)*.42) rgba(48,38,30,.1)}
@@ -374,6 +376,7 @@
 <main>
 <section class="open" id="top">
   <div class="pin" id="pin">
+    <canvas class="table" id="table" aria-hidden="true"></canvas>
     <div class="desk" id="desk" aria-hidden="true"><div class="dev"><div class="screen"><div class="n" id="edgeT"></div><div class="c" id="edgeB"></div></div></div></div>
     <div class="sheet" id="sheet" aria-hidden="true"></div>
 
@@ -646,7 +649,7 @@
     sheet.style.setProperty('--sw', Math.max(sw*.624, Math.min(sw*.78, fs*16.2))/s+'px');   /* 좁은 화면에서도 네 줄 안에 들도록 */
     desk.style.transform = `translate(${cx}px,${cy}px)`;
     const place = `translate(${cx-w*s/2}px,${cy-h*s/2}px) scale(${s})`;
-    G = true;
+    G = {cx, mid};
     /* 남는 문장의 낱말마다 책 속 자리(a)와 홀로 선 자리(b)를 재어 둔다 */
     sheet.querySelectorAll('.fly').forEach(e => e.remove());
     sheet.style.transform = 'none';
@@ -661,6 +664,41 @@
     sheet.querySelectorAll('.solo').forEach(e => e.style.visibility = 'hidden');
   }
 
+  /* 책상 — 사진의 어두움만 담은 작은 그림(img/desk.webp, 기기는 뺐다)을 읽어 점의 크기로 옮긴다.
+     점 사이는 화면 크기와 상관없이 같고, 사진 속 기기의 자리에 그린 기기가 온다 */
+  const TABLE = {w:1980, h:1168, x:990, y:584, map:null};
+  { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(im,0,0); TABLE.map = {w:im.width, h:im.height, d:x.getImageData(0,0,im.width,im.height).data}; if (G) draw(P); }; im.src = 'img/desk.webp'; }
+  /* hush 는 왼쪽 아래 작은 글이 보이는 정도(1~0). 글 둘레의 점은 그만큼 잦아들고, 글이 사라지면 도로 자란다 */
+  function table(hush){
+    const m = TABLE.map; if (!m) return;
+    const c = $('table'), vw = innerWidth, vh = $('pin').clientHeight, r = Math.min(2, devicePixelRatio || 1), x = c.getContext('2d');
+    const a = $('answer'), A = [a.offsetLeft, a.offsetTop, a.offsetLeft+a.offsetWidth, a.offsetTop+a.offsetHeight], R = 76;
+    const key = [vw, vh, r, G.mid, A].join(), whole = key !== TABLE.key;
+    if (!whole && hush === TABLE.hush) return;   /* 달라진 것이 없으면 그리지 않는다 */
+    TABLE.key = key; TABLE.hush = hush;
+    const {cx, mid} = G, wide = vw > 860;
+    const s = wide ? Math.max(vw/TABLE.w, 2*Math.max(mid, vh-mid)/TABLE.h) : .5;
+    /* 좁은 화면에는 기기 옆자리가 없다. 잔만 오른쪽 아래로 옮겨 놓는다 */
+    const from = wide ? [TABLE.x, TABLE.y] : [1700, 290], to = wide ? [cx, mid] : [vw*.98, vh*.79];
+    const g = 6, k = m.w/TABLE.w;
+    /* 크기가 그대로면 작은 글 둘레만 다시 그린다 */
+    const [x0, y0, x1, y1] = whole ? [0, 0, vw, vh] : [Math.max(0, A[0]-R), Math.max(0, A[1]-R), Math.min(vw, A[2]+R), Math.min(vh, A[3]+R)];
+    if (whole) { c.width = vw*r; c.height = vh*r; }
+    x.setTransform(r, 0, 0, r, 0, 0);
+    x.save(); x.beginPath(); x.rect(x0, y0, x1-x0, y1-y0); x.clip(); x.clearRect(x0, y0, x1-x0, y1-y0);
+    x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--dot');
+    x.beginPath();
+    for (let j = Math.max(0, Math.floor(y0/g*2)-1), y; (y = j*g/2) < y1+g; j++) for (let i = Math.max(0, Math.floor(x0/g)-1)*g+(j%2)*g/2; i < x1+g; i += g) {
+      const px = (i-to[0])/s+from[0], py = (y-to[1])/s+from[1];
+      if (px < 0 || py < 0 || px >= TABLE.w || py >= TABLE.h || (!wide && px < 1330)) continue;
+      const away = Math.hypot(Math.max(A[0]-i, 0, i-A[2]), Math.max(A[1]-y, 0, y-A[3]));
+      const v = m.d[((py*k|0)*m.w+(px*k|0))*4]/255*(1-hush*(1-clamp((away-6)/(R-6))));
+      if (v < .02) continue;
+      const q = g*.29*Math.sqrt(v); x.moveTo(i+q, y); x.arc(i, y, q, 0, 6.2832);
+    }
+    x.fill(); x.restore();
+  }
+
   function draw(p){
     if (!G) return;
     const q = calm ? (p<.42?0:1) : span(p, .42, .54);
@@ -673,6 +711,7 @@
     });
     const e1 = span(p,.76,.84); $('edgeT').style.opacity = e1; $('edgeB').style.opacity = e1;
     const out = 1-span(p,.04,.13);   /* 앞 글이 다 사라진 뒤 같은 자리에 다음 글이 나온다 */
+    table(out);
     const c1 = Math.min(span(p,.14,.20), 1-span(p,.34,.39));
     sheet.style.opacity = 1-.76*out-.5*c1;   /* 큰 글이 위에 떠 있는 동안 책 글은 옅게 */
     ['ask','answer'].forEach(id => { $(id).style.opacity = out; $(id).style.visibility = out ? '' : 'hidden'; });
