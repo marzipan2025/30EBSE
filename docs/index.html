@@ -290,14 +290,18 @@
   footer .end{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:56px;padding-top:12px}
   footer .end>*{padding:8px 0;text-decoration:none}
   footer .end>*:hover{text-decoration:underline;text-underline-offset:4px}
-  #licClose{height:34px;padding:0 16px;border:1px solid currentColor;position:relative}
-  #licClose::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:0}
-  #licClose:hover::before{opacity:.38}
+  /* 닫기 — 옆 제목의 글자 높이와 같은 × (--x 글자 높이, --d 기준선 아래로 내려가는 몫) */
+  #licClose{--x:.71em;--d:0em;font-size:var(--L);line-height:1;position:relative}
+  html[lang=ko] #licClose{--x:.9em;--d:.1em}
+  #licClose::before{content:"";position:absolute;inset:-6px}
+  #licClose svg{display:inline-block;width:var(--x);height:var(--x);vertical-align:calc(var(--d)*-1);stroke:currentColor;stroke-width:1px;overflow:visible}
+  #licClose path{vector-effect:non-scaling-stroke}
+  #licClose:hover svg{opacity:.5}
 
   /* 라이선스 창 */
   dialog{width:min(640px,calc(100vw - 2*var(--pad)));max-height:calc(100svh - 2*var(--pad));padding:28px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
   dialog::backdrop{background:var(--paper);opacity:.86}
-  dialog .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  dialog .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
   dialog h3{margin-top:28px}
   dialog dl{margin:10px 0 0}
   dialog dl div{display:grid;grid-template-columns:2fr 3fr;gap:0 16px;padding:0 0 22px}
@@ -516,7 +520,7 @@
 </footer>
 
 <dialog id="lic" aria-labelledby="licT">
-  <div class="hd"><h2 id="licT" data-ko="라이선스">Licenses</h2><button type="button" id="licClose">Close</button></div>
+  <div class="hd"><h2 id="licT" data-ko="라이선스">Licenses</h2><button type="button" id="licClose" aria-label="Close" data-ko-label="닫기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0L10 10M10 0L0 10"/></svg></button></div>
   <p>30EBSE © artbrain</p>
   <h3 data-ko="앱">In the app</h3>
   <dl>
