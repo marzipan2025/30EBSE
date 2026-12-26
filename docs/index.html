@@ -132,7 +132,12 @@
 
   /* 첫 화면 — 기기는 가운데 멈춰 있고, 그 안에서 책 한 쪽이 문장 하나로 바뀐다. 큰 글은 모두 첫 제목 자리에서 갈린다 */
   .open{height:380vh;position:relative;background:var(--paper)}
-  .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper);color:var(--ink)}
+  /* 폰은 스크롤하면 주소창이 접혀 화면이 길어진다. 장면은 접힌 뒤의 높이로 깔아 아래가 비지 않게 하고,
+     글과 기기는 늘어나는 몫(--fold)을 뺀 자리에 놓아 접히기 전에도 다 보이게 한다 */
+  :root{--fold:0px}
+  @supports (height:100lvh){:root{--fold:calc(100lvh - 100svh)}}
+  @supports (height:100lvh){@media (hover:none) and (pointer:coarse){:root{--fold:calc(100lvh - 100svh + 24px)}}}   /* 24px 는 화면 아래 제스처 막대 몫의 여유 */
+  .pin{position:sticky;top:0;height:100vh;height:calc(100svh + var(--fold));padding-bottom:var(--fold);overflow:hidden;background:var(--paper);color:var(--ink)}
   .desk{position:absolute;left:0;top:0;width:0;height:0}
   .table{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}   /* 기기 둘레의 책상 — 점으로만 그린다 */
 
@@ -156,7 +161,7 @@
   /* 첫 화면의 큰 글 넷은 모두 1.5배. 기기 위로 겹친다. 줄은 정한 자리에서만 바뀌므로, 가장 긴 줄(--fit em)이 화면 폭을 넘지 않게 줄인다 */
   .ask h1,.cap{font-size:var(--H);white-space:nowrap}
   .ask{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 36px)}
-  .answer{position:absolute;left:calc(var(--pad) + var(--H)*var(--ob) + 2px);bottom:calc(var(--pad) + 4px);max-width:26em;line-height:1.7}
+  .answer{position:absolute;left:calc(var(--pad) + var(--H)*var(--ob) + 2px);bottom:calc(var(--pad) + 4px + var(--fold));max-width:26em;line-height:1.7}
   .cap{font-weight:100;position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 36px);color:var(--ink);font-family:var(--head);letter-spacing:var(--track);line-height:var(--lh);opacity:0}
 
   /* 정한 것들 — 왼쪽 제목은 멈춰 있고 오른쪽이 흐른다 */
@@ -293,8 +298,8 @@
   footer .end>*{padding:8px 0;text-decoration:none}
   footer .end>*:hover{text-decoration:underline;text-underline-offset:4px}
   /* 닫기 — 옆 제목의 글자 높이와 같은 × (--x 글자 높이, --d 기준선 아래로 내려가는 몫) */
-  #licClose{--x:.71em;--d:0em;font-size:var(--L);line-height:1;position:relative}
-  html[lang=ko] #licClose{--x:.9em;--d:.1em}
+  #licClose{--x:.71em;--d:0em;font-size:var(--L);line-height:1;position:relative;margin-right:.177em}   /* 오른쪽도 위와 같은 만큼 뗀다 */
+  html[lang=ko] #licClose{--x:.9em;--d:.1em;margin-right:.202em}
   #licClose::before{content:"";position:absolute;inset:-6px}
   #licClose svg{display:inline-block;width:var(--x);height:var(--x);vertical-align:calc(var(--d)*-1);stroke:currentColor;stroke-width:1px;overflow:visible}
   #licClose path{vector-effect:non-scaling-stroke}
@@ -620,8 +625,9 @@
     measure();
   }
 
+  const fold = () => parseFloat(getComputedStyle($('pin')).paddingBottom) || 0;   /* 주소창이 접히며 늘어날 높이 */
   function measure(){
-    const vw = innerWidth, vh = $('pin').clientHeight;
+    const vw = innerWidth, vh = $('pin').clientHeight - fold();
     const wide = vw > 860, ask = $('ask'), h1 = ask.firstElementChild, line = parseFloat(getComputedStyle(h1).lineHeight);
     /* 큰 글은 머리띠 바로 아래. 줄 상자가 아니라 글자 윗끝이 36px 에 오도록 첫 낱말의 높이를 잰다 */
     const topOf = el => {
@@ -679,7 +685,9 @@
     const {cx, mid} = G, wide = vw > 860;
     const s = wide ? Math.max(vw/TABLE.w, 2*Math.max(mid, vh-mid)/TABLE.h) : .5;
     /* 좁은 화면에는 기기 옆자리가 없다. 잔만 오른쪽 아래로 옮겨 놓는다 */
-    const from = wide ? [TABLE.x, TABLE.y] : [1700, 290], to = wide ? [cx, mid] : [vw*.98, vh*.79];
+    const from = wide ? [TABLE.x, TABLE.y] : [1700, 290], to = wide ? [cx, mid] : [vw*.98, (vh-fold())*.79];
+    /* 아이폰 사파리는 붙어 있는 장면을 주소창 경계에서 잘라 낸다. 잘린 자국이 나지 않게 그 앞에서 점을 거둔다 */
+    const end = CSS.supports('-webkit-touch-callout', 'none') ? vh-fold() : Infinity;
     const g = 6, k = m.w/TABLE.w;
     /* 크기가 그대로면 작은 글 둘레만 다시 그린다 */
     const [x0, y0, x1, y1] = whole ? [0, 0, vw, vh] : [Math.max(0, A[0]-R), Math.max(0, A[1]-R), Math.min(vw, A[2]+R), Math.min(vh, A[3]+R)];
@@ -692,7 +700,7 @@
       const px = (i-to[0])/s+from[0], py = (y-to[1])/s+from[1];
       if (px < 0 || py < 0 || px >= TABLE.w || py >= TABLE.h || (!wide && px < 1330)) continue;
       const away = Math.hypot(Math.max(A[0]-i, 0, i-A[2]), Math.max(A[1]-y, 0, y-A[3]));
-      const v = m.d[((py*k|0)*m.w+(px*k|0))*4]/255*(1-hush*(1-clamp((away-6)/(R-6))));
+      const v = m.d[((py*k|0)*m.w+(px*k|0))*4]/255*(1-hush*(1-clamp((away-6)/(R-6))))*clamp((end-y)/110);
       if (v < .02) continue;
       const q = g*.29*Math.sqrt(v); x.moveTo(i+q, y); x.arc(i, y, q, 0, 6.2832);
     }
@@ -721,7 +729,7 @@
   }
 
   let P = 0, goal = 0, raf = 0;
-  const target = () => clamp((scrollY-open.offsetTop)/(open.offsetHeight-innerHeight));
+  const target = () => clamp((scrollY-open.offsetTop)/(open.offsetHeight-$('pin').offsetHeight));
   function tick(){
     P += (goal-P)*(calm ? 1 : .2);
     if (Math.abs(goal-P) < .0004) P = goal;
@@ -735,7 +743,10 @@
     $('bar').classList.toggle('lit', dark);
   }
   addEventListener('scroll', () => { goal = target(); if (!raf) raf = requestAnimationFrame(tick); }, {passive:true});
-  addEventListener('resize', () => { measure(); goal = P = target(); draw(P); theme(); });
+  /* 주소창만 접히거나 펴진 것이면 장면은 그대로다 */
+  const sized = () => [innerWidth, $('pin').offsetHeight, devicePixelRatio].join();
+  let size = sized();
+  addEventListener('resize', () => { if (sized() === size) return; size = sized(); measure(); goal = P = target(); draw(P); theme(); });
 
   /* ---- 읽어 보기 ---- */
   const screen = $('screen'), seek = $('seek');
