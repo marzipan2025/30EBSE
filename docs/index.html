@@ -181,13 +181,13 @@
   .v-four{font-size:calc(clamp(15px,1.5vw,21px)*var(--k));line-height:1.8;text-align:center}
   .v-four span{display:block}
   .v-four span:last-child{opacity:.28;border-top:1px dashed currentColor;margin-top:.4em;padding-top:.3em}
-  .v-tap{display:block}
-  .v-tap div{position:absolute;display:grid;place-items:center;font-size:calc(16px*var(--k))}
-  .v-tap div::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:var(--o)}
-  .v-tap span{background:var(--bright);padding:4px 10px;position:relative}
-  .v-tap .u{inset:0 0 40%;--o:0;border-bottom:1px solid var(--line)}
-  .v-tap .p{left:0;top:60%;bottom:0;width:20%;--o:.22;border-right:1px solid var(--line)}
-  .v-tap .n{left:20%;top:60%;bottom:0;right:0;--o:.6}
+  /* 누르는 자리 — 그린 기기의 화면을 선으로만 나눈다. 위 60%, 아래 왼쪽 20%·오른쪽 80% */
+  .v-tap{aspect-ratio:3/2;container-type:size;--cut:.5px solid rgba(29,26,22,.18)}   /* 나누는 선은 그림에서 가장 흐리고 가늘다 */
+  .v-tap .dev{--w:calc(86cqh*740/1055)}
+  .v-tap .screen span{position:absolute;display:grid;place-items:center;font-size:clamp(10px,5cqw,15px);line-height:1;color:var(--ink)}
+  .v-tap .screen .u{inset:0 0 40%}
+  .v-tap .screen .p{left:0;top:60%;bottom:0;width:20%;border-top:var(--cut)}
+  .v-tap .screen .n{left:20%;right:0;top:60%;bottom:0;border-top:var(--cut);border-left:var(--cut);font:inherit;font-size:clamp(10px,5cqw,15px);line-height:1}
 
   /* 제목 밑의 작은 글자. 선은 단의 끝에 그대로 두고 글자만 옮긴다 */
   .guide .src,.folder .how>div p,.acts button,.steps li{padding-left:calc(var(--L)*var(--ob) + 2px)}
@@ -325,6 +325,7 @@
     .bar .go span:last-child,.bar .go span::before{display:none}
     .decide,.read,.folder,.phone,.know{grid-template-columns:minmax(0,1fr)}
     .vis{aspect-ratio:16/10}
+    .v-tap{aspect-ratio:1}
     .decide .left{padding:0 0 56px}
     .decide .stick{position:static}
     .cards{padding-left:0}
@@ -397,7 +398,7 @@
       <div class="txt"><div class="num">4<small data-en="lines">줄</small></div><div><h3 data-en="Long sentences run four lines at a time.">긴 문장은 네 줄까지만 표기합니다.</h3><p data-en="We set four lines as the most you can take in at a glance. In our test, no more than 23% of sentences ran past that.">한 눈에 파악 가능한 텍스트 길이는 4줄로 정했으며, 테스트 결과 네 줄을 넘는 경우는 23% 이내였습니다.</p></div></div>
     </article>
     <article class="card">
-      <div class="vis v-tap" aria-hidden="true"><div class="u"><span data-en="Controls">조작판</span></div><div class="p"><span data-en="Back">이전</span></div><div class="n"><span data-en="Next">다음</span></div></div>
+      <div class="vis v-tap" aria-hidden="true"><div class="dev"><div class="screen"><span class="u" data-en="Controls">조작판</span><span class="p" data-en="Back">이전</span><span class="n" data-en="Next">다음</span></div></div></div>
       <div class="txt"><div class="num">80:20</div><div><h3 data-en="Areas sized by how often they are used">조작 빈도에 따른 영역 구분</h3><p data-en="Tapping 80% of the lower part turns to the next page, and the upper part brings up the controls. You can also swipe right to go back a page.">디바이스 하단부의 80%를 다음 페이지에 할애하며, 위쪽은 페이지 UI를 보여줍니다. 우측으로 스와이프하여 이전 페이지로 돌아갈 수도 있습니다.</p></div></div>
     </article>
     <article class="card">
