@@ -57,6 +57,8 @@
     --small:var(--mono);
     --track:-.055em;
     --fit:7.8;
+    --H:min(calc(clamp(66px,7.2vw,200px)*var(--k)),calc((100vw - 2*var(--pad))/var(--fit)));   /* 첫 화면의 큰 글 */
+    --ob:.046;   /* 큰 글자는 글자 안의 왼쪽 여백도 크다. 밑에 놓이는 작은 글자를 큰 글자 크기의 이만큼 오른쪽으로 옮겨 눈에 보이는 왼쪽 끝을 맞춘다 */
     --lh:1.08;
     --pad:clamp(24px,calc(1.7vw + 8px),36px);   /* 화면 좌우 여백 */
     --L:calc(clamp(44px,4.8vw,96px)*var(--k));
@@ -77,6 +79,7 @@
     --small:"Kakao","Geist Mono","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
     --track:-.045em;
     --fit:7.5;
+    --ob:.037;
     --lh:1.26;
     --trim:calc(var(--L)*.217);
     --L:calc(clamp(44px,4.8vw,96px)*var(--k));
@@ -149,9 +152,9 @@
   .fly{position:absolute;left:0;top:0;transform-origin:0 0;font-family:var(--big);white-space:pre;line-height:1}
   .desk .n,.desk .c{opacity:0}
   /* 첫 화면의 큰 글 넷은 모두 1.5배. 기기 위로 겹친다. 줄은 정한 자리에서만 바뀌므로, 가장 긴 줄(--fit em)이 화면 폭을 넘지 않게 줄인다 */
-  .ask h1,.cap{font-size:min(calc(clamp(66px,7.2vw,200px)*var(--k)),calc((100vw - 2*var(--pad))/var(--fit)));white-space:nowrap}
+  .ask h1,.cap{font-size:var(--H);white-space:nowrap}
   .ask{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 36px)}
-  .answer{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 4px);max-width:26em;line-height:1.7}
+  .answer{position:absolute;left:calc(var(--pad) + var(--H)*var(--ob));bottom:calc(var(--pad) + 4px);max-width:26em;line-height:1.7}
   .cap{font-weight:100;position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 36px);color:var(--ink);font-family:var(--head);letter-spacing:var(--track);line-height:var(--lh);opacity:0}
 
   /* 정한 것들 — 왼쪽 제목은 멈춰 있고 오른쪽이 흐른다 */
@@ -186,6 +189,9 @@
   .v-tap .p{left:0;top:60%;bottom:0;width:20%;--o:.22;border-right:1px solid var(--line)}
   .v-tap .n{left:20%;top:60%;bottom:0;right:0;--o:.6}
 
+  /* 제목 밑의 작은 글자. 선은 단의 끝에 그대로 두고 글자만 옮긴다 */
+  .guide .src,.folder .how>div p,.acts button,.steps li{padding-left:calc(var(--L)*var(--ob))}
+
   /* 읽어 보기 */
   .read{display:grid;grid-template-columns:var(--four);border-top:1px solid var(--line)}
   .read,.folder{overflow:hidden;overflow:clip}   /* 기기 그림자는 나눔선에서 끊는다 */
@@ -214,7 +220,7 @@
   .guide{display:flex;flex-direction:column;justify-content:space-between;gap:72px;padding:var(--gap) var(--pad)}
   .guide .src{color:var(--soft);margin-top:24px}
   .acts{list-style:none;border-top:1px solid var(--ink)}
-  .acts button{display:grid;grid-template-columns:minmax(7.5em,1fr) 2fr 1.4em;gap:14px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline;position:relative}
+  .acts button{display:grid;grid-template-columns:minmax(7.5em,1fr) 2fr 1.4em;gap:14px;width:100%;text-align:left;padding-top:15px;padding-bottom:15px;padding-right:0;border-bottom:1px solid var(--line);align-items:baseline;position:relative}
   .acts button::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:0}
   .acts button:hover::before{opacity:.16}
   .acts b{font-family:var(--big);font-weight:300}
@@ -235,7 +241,7 @@
   .lib .ft{grid-template-columns:1fr auto 1fr;font-family:var(--mono)}
   .lib .off .t{opacity:.42}
   .steps{list-style:none;border-top:1px solid var(--ink)}
-  .steps li{display:grid;grid-template-columns:2.4em minmax(7em,1fr) 2fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .steps li{display:grid;grid-template-columns:2.4em minmax(7em,1fr) 2fr;gap:14px;padding-top:15px;padding-bottom:15px;border-bottom:1px solid var(--line);align-items:baseline}
   .steps i{font-family:var(--mono);font-style:italic;font-weight:300;color:var(--soft)}
   .steps b{font-family:var(--big);font-weight:300}
   .steps span{color:var(--soft)}
@@ -327,6 +333,8 @@
     .guide{padding-top:0;gap:56px}
     .folder .how{padding-bottom:0;gap:56px}
     .know{gap:56px}
+    .know dl div{padding-left:calc(var(--L)*var(--ob))}
+    html[lang=en] .know{--ob:.085}   /* B 는 왼쪽 여백이 유난히 넓다 */
     .answer{max-width:none;right:var(--pad)}
     .open{height:360vh}
   }
