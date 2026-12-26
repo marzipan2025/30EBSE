@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>30EBSE — 독서를 한 문장씩 한다면?</title>
-<meta name="description" content="한 쪽에 문장 하나만 놓는 e-ink 리더. 구글 드라이브 폴더에 넣어 둔 글을 로그인 없이 읽습니다.">
+<title>30EBSE — One sentence at a time?</title>
+<meta name="description" content="An e-ink reader that puts a single sentence on each page. It reads the texts in your Google Drive folder, no sign-in.">
 <meta name="theme-color" content="#f8f3e9">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
@@ -12,8 +12,8 @@
 <link rel="canonical" href="https://30ebse.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://30ebse.vercel.app/">
-<meta property="og:title" content="독서를 한 문장씩 한다면?">
-<meta property="og:description" content="30EBSE — 한 쪽에 문장 하나만 놓는 e-ink 리더">
+<meta property="og:title" content="One sentence at a time?">
+<meta property="og:description" content="30EBSE — an e-ink reader with a single sentence on each page">
 <meta property="og:image" content="https://30ebse.vercel.app/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -356,15 +356,15 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#decide" data-en="Skip to content">본문으로 건너뛰기</a>
+<a class="skip" href="#decide" data-ko="본문으로 건너뛰기">Skip to content</a>
 
 <header class="bar" id="bar">
   <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="ko" aria-pressed="true">KO</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="ko" aria-pressed="false">KO</button>
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
   </div>
   <a class="name" href="#top" aria-label="30EBSE"><svg viewBox="186 179 106 152" aria-hidden="true"><path d="M290 181H250C208 181 187.500 208 187.500 235C187.500 256 203 265.500 234 265.500L220 330H227L257 187.500H282L252 330H259Z"/></svg></a>
-  <div class="get"><a class="go" id="apk" href="https://github.com/marzipan2025/30EBSE/releases/latest" aria-label="APK 받기" data-en-label="Get APK"><span>APK</span><span id="ver"></span></a></div>
+  <div class="get"><a class="go" id="apk" href="https://github.com/marzipan2025/30EBSE/releases/latest" aria-label="Get APK" data-ko-label="APK 받기"><span>APK</span><span id="ver"></span></a></div>
 </header>
 
 <main>
@@ -374,68 +374,68 @@
     <div class="sheet" id="sheet" aria-hidden="true"></div>
 
     <div class="ask" id="ask">
-      <h1 data-en="One<br> sentence<br> at<br> a time?">독서를<br> 한 문장씩<br> 한다면?</h1>
+      <h1 data-ko="독서를<br> 한 문장씩<br> 한다면?">One<br> sentence<br> at<br> a time?</h1>
     </div>
-    <p class="answer" id="answer" data-en="30EBSE is an e-ink reader<br>that grew out of that question.">30EBSE는 이 질문에서 시작한<br>e-ink 리더입니다.</p>
+    <p class="answer" id="answer" data-ko="30EBSE는 이 질문에서 시작한<br>e-ink 리더입니다.">30EBSE is an e-ink reader<br>that grew out of that question.</p>
 
     <p class="cap" id="cap1"></p>
-    <p class="cap" id="cap2" data-en="We take in<br> only one.">눈은<br> 그 중 하나만<br> 읽습니다.</p>
-    <p class="cap" id="cap3" data-en="Wouldn’t<br> one be<br> enough?">한 문장만 봐도<br> 되지 않을까요?</p>
+    <p class="cap" id="cap2" data-ko="눈은<br> 그 중 하나만<br> 읽습니다.">We take in<br> only one.</p>
+    <p class="cap" id="cap3" data-ko="한 문장만 봐도<br> 되지 않을까요?">Wouldn’t<br> one be<br> enough?</p>
   </div>
 </section>
 
 <section class="decide" id="decide">
   <div class="left"><div class="stick">
-    <h2 data-en="One sentence,<br> five rules.">한 문장 규칙은<br> 다음과 같습니다.</h2>
+    <h2 data-ko="한 문장 규칙은<br> 다음과 같습니다.">One sentence,<br> five rules.</h2>
   </div></div>
   <div class="cards">
     <article class="card">
-      <div class="vis v-short" data-en="“Let’s go.”">“가자.”</div>
-      <div class="txt"><div class="num">1<small data-en="sentence">문장</small></div><div><h3 data-en="Every sentence gets its own page, however short.">아무리 짧은 문장이라도 한 페이지를 사용합니다.</h3><p data-en="Pages are made sentence by sentence, so even a very short one is given a full page.">문장 단위로 한 페이지를 보여주므로, 매우 짧은 문장에도 한 페이지를 할애합니다.</p></div></div>
+      <div class="vis v-short" data-ko="“가자.”">“Let’s go.”</div>
+      <div class="txt"><div class="num">1<small data-ko="문장">sentence</small></div><div><h3 data-ko="아무리 짧은 문장이라도 한 페이지를 사용합니다.">Every sentence gets its own page, however short.</h3><p data-ko="문장 단위로 한 페이지를 보여주므로, 매우 짧은 문장에도 한 페이지를 할애합니다.">Pages are made sentence by sentence, so even a very short one is given a full page.</p></div></div>
     </article>
     <article class="card">
-      <div class="vis"><div class="v-four" data-en="<span>Either the well was very deep,</span><span>or she fell very slowly, for</span><span>she had plenty of time as she</span><span>went down to look about her</span><span>and to wonder what was going</span>"><span>밤중을 지난 무렵인지 죽은 듯이</span><span>고요한 속에서 짐승 같은</span><span>달의 숨소리가 손에 잡힐 듯이</span><span>들리며, 콩 포기와</span><span>옥수수 잎새가 한층</span></div></div>
-      <div class="txt"><div class="num">4<small data-en="lines">줄</small></div><div><h3 data-en="Long sentences run four lines at a time.">긴 문장은 네 줄까지만 표기합니다.</h3><p data-en="We set four lines as the most you can take in at a glance. In our test, no more than 23% of sentences ran past that.">한 눈에 파악 가능한 텍스트 길이는 4줄로 정했으며, 테스트 결과 네 줄을 넘는 경우는 23% 이내였습니다.</p></div></div>
+      <div class="vis"><div class="v-four" data-ko="<span>밤중을 지난 무렵인지 죽은 듯이</span><span>고요한 속에서 짐승 같은</span><span>달의 숨소리가 손에 잡힐 듯이</span><span>들리며, 콩 포기와</span><span>옥수수 잎새가 한층</span>"><span>Either the well was very deep,</span><span>or she fell very slowly, for</span><span>she had plenty of time as she</span><span>went down to look about her</span><span>and to wonder what was going</span></div></div>
+      <div class="txt"><div class="num">4<small data-ko="줄">lines</small></div><div><h3 data-ko="긴 문장은 네 줄까지만 표기합니다.">Long sentences run four lines at a time.</h3><p data-ko="한 눈에 파악 가능한 텍스트 길이는 4줄로 정했으며, 테스트 결과 네 줄을 넘는 경우는 23% 이내였습니다.">We set four lines as the most you can take in at a glance. In our test, no more than 23% of sentences ran past that.</p></div></div>
     </article>
     <article class="card">
-      <div class="vis v-tap" aria-hidden="true"><div class="dev"><div class="screen"><span class="u" data-en="Controls">조작판</span><span class="p" data-en="Back">이전</span><span class="n" data-en="Next">다음</span></div></div></div>
-      <div class="txt"><div class="num">80:20</div><div><h3 data-en="Areas sized by how often they are used">조작 빈도에 따른 영역 구분</h3><p data-en="Tapping 80% of the lower part turns to the next page, and the upper part brings up the controls. You can also swipe right to go back a page.">디바이스 하단부의 80%를 다음 페이지에 할애하며, 위쪽은 페이지 UI를 보여줍니다. 우측으로 스와이프하여 이전 페이지로 돌아갈 수도 있습니다.</p></div></div>
+      <div class="vis v-tap" aria-hidden="true"><div class="dev"><div class="screen"><span class="u" data-ko="조작판">Controls</span><span class="p" data-ko="이전">Back</span><span class="n" data-ko="다음">Next</span></div></div></div>
+      <div class="txt"><div class="num">80:20</div><div><h3 data-ko="조작 빈도에 따른 영역 구분">Areas sized by how often they are used</h3><p data-ko="디바이스 하단부의 80%를 다음 페이지에 할애하며, 위쪽은 페이지 UI를 보여줍니다. 우측으로 스와이프하여 이전 페이지로 돌아갈 수도 있습니다.">Tapping 80% of the lower part turns to the next page, and the upper part brings up the controls. You can also swipe right to go back a page.</p></div></div>
     </article>
     <article class="card">
-      <div class="vis v-ui"><div class="top" aria-hidden="true"><b style="font-weight:300">↰</b><i>3</i><b style="font-weight:300">↩</b></div><span data-en="Down, down, down.">달은 지금 긴 산허리에 걸려 있다.</span><div class="band" aria-hidden="true"></div></div>
-      <div class="txt"><div class="num">5<small data-en="seconds">초</small></div><div><h3 data-en="The controls disappear after 5 seconds.">UI는 5초 내로 사라집니다.</h3><p data-en="Leave the screen alone and only the sentence, its number and the time remain, so the sentence has your attention.">손대지 않으면 문장과 번호, 시각만 표기함으로써 문장 자체에 집중하게 합니다.</p></div></div>
+      <div class="vis v-ui"><div class="top" aria-hidden="true"><b style="font-weight:300">↰</b><i>3</i><b style="font-weight:300">↩</b></div><span data-ko="달은 지금 긴 산허리에 걸려 있다.">Down, down, down.</span><div class="band" aria-hidden="true"></div></div>
+      <div class="txt"><div class="num">5<small data-ko="초">seconds</small></div><div><h3 data-ko="UI는 5초 내로 사라집니다.">The controls disappear after 5 seconds.</h3><p data-ko="손대지 않으면 문장과 번호, 시각만 표기함으로써 문장 자체에 집중하게 합니다.">Leave the screen alone and only the sentence, its number and the time remain, so the sentence has your attention.</p></div></div>
     </article>
     <article class="card">
-      <div class="vis v-clock"><div class="num" aria-hidden="true">10:45</div><span data-en="Would the fall never come to an end?">방울소리가 시원스럽게<br>딸랑딸랑 메밀 밭께로 흘러간다.</span></div>
-      <div class="txt"><div class="num">15<small data-en="minutes">분</small></div><div><h3 data-en="E-ink devices clear screen ghosting every 15 minutes.">E-ink 디바이스에선 화면 잔상을 15분마다 정리합니다.</h3><p data-en="Other devices show only the clock.">일반 디바이스에선 시계만 표기합니다.</p></div></div>
+      <div class="vis v-clock"><div class="num" aria-hidden="true">10:45</div><span data-ko="방울소리가 시원스럽게<br>딸랑딸랑 메밀 밭께로 흘러간다.">Would the fall never come to an end?</span></div>
+      <div class="txt"><div class="num">15<small data-ko="분">minutes</small></div><div><h3 data-ko="E-ink 디바이스에선 화면 잔상을 15분마다 정리합니다.">E-ink devices clear screen ghosting every 15 minutes.</h3><p data-ko="일반 디바이스에선 시계만 표기합니다.">Other devices show only the clock.</p></div></div>
     </article>
   </div>
 </section>
 
 <section class="read" id="read">
   <div class="stage"><div class="dev">
-    <div class="screen" id="screen" role="group" aria-label="30EBSE 읽기 화면" data-en-label="30EBSE reading screen">
+    <div class="screen" id="screen" role="group" aria-label="30EBSE reading screen" data-ko-label="30EBSE 읽기 화면">
       <div class="big num" id="big" aria-hidden="true"></div>
       <div class="n" id="sn"></div>
       <div class="s" id="st" aria-live="polite"></div>
       <div class="c" id="sc"></div>
-      <button type="button" class="hit up" id="hUp" aria-label="조작판" data-en-label="Controls"></button>
-      <button type="button" class="hit pv" id="hPv" aria-label="이전 문장" data-en-label="Previous sentence"></button>
-      <button type="button" class="hit nx" id="hNx" aria-label="다음 문장" data-en-label="Next sentence"></button>
-      <div class="ui"><input type="range" id="seek" min="0" value="0" aria-label="읽는 자리" data-en-label="Reading position"></div>
+      <button type="button" class="hit up" id="hUp" aria-label="Controls" data-ko-label="조작판"></button>
+      <button type="button" class="hit pv" id="hPv" aria-label="Previous sentence" data-ko-label="이전 문장"></button>
+      <button type="button" class="hit nx" id="hNx" aria-label="Next sentence" data-ko-label="다음 문장"></button>
+      <div class="ui"><input type="range" id="seek" min="0" value="0" aria-label="Reading position" data-ko-label="읽는 자리"></div>
       <div class="flash" id="flash"></div>
     </div>
   </div></div>
   <div class="guide">
     <div>
-      <h2 data-en="Try it out.">테스트 해보세요.</h2>
-      <p class="src" data-en="Tap the device just as you would in the app.<br>The text is from Alice’s Adventures in Wonderland by Lewis Carroll.">앱에서처럼 기기 화면을 누르면 됩니다.<br>글은 이효석의 「메밀꽃 필 무렵」 한 대목입니다.</p>
+      <h2 data-ko="테스트 해보세요.">Try it out.</h2>
+      <p class="src" data-ko="앱에서처럼 기기 화면을 누르면 됩니다.<br>글은 이효석의 「메밀꽃 필 무렵」 한 대목입니다.">Tap the device just as you would in the app.<br>The text is from Alice’s Adventures in Wonderland by Lewis Carroll.</p>
     </div>
     <ul class="acts" id="acts">
-      <li><button type="button" data-act="nx"><b data-en="Next">다음</b><span data-en="The wide area at the bottom">화면 아래 넓은 자리</span><i aria-hidden="true">→</i></button></li>
-      <li><button type="button" data-act="pv"><b data-en="Back">이전</b><span data-en="The narrow strip at the bottom left">아래 왼쪽 좁은 자리</span><i aria-hidden="true">←</i></button></li>
-      <li><button type="button" data-act="up"><b data-en="Controls">조작판</b><span data-en="Anywhere in the upper part. Gone after 5 seconds">화면 위쪽 어디든. 5초 뒤 사라집니다</span><i aria-hidden="true">○</i></button></li>
-      <li><button type="button" data-act="clock"><b data-en="Clock">시계</b><span data-en="Normally every 15 minutes. Tap to see it now">원래는 15분마다. 누르면 지금 봅니다</span><i aria-hidden="true">↩</i></button></li>
+      <li><button type="button" data-act="nx"><b data-ko="다음">Next</b><span data-ko="화면 아래 넓은 자리">The wide area at the bottom</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-act="pv"><b data-ko="이전">Back</b><span data-ko="아래 왼쪽 좁은 자리">The narrow strip at the bottom left</span><i aria-hidden="true">←</i></button></li>
+      <li><button type="button" data-act="up"><b data-ko="조작판">Controls</b><span data-ko="화면 위쪽 어디든. 5초 뒤 사라집니다">Anywhere in the upper part. Gone after 5 seconds</span><i aria-hidden="true">○</i></button></li>
+      <li><button type="button" data-act="clock"><b data-ko="시계">Clock</b><span data-ko="원래는 15분마다. 누르면 지금 봅니다">Normally every 15 minutes. Tap to see it now</span><i aria-hidden="true">↩</i></button></li>
     </ul>
   </div>
 </section>
@@ -443,17 +443,17 @@
 <section class="folder" id="folder">
   <div class="how">
     <div>
-      <h2 data-en="Your library is<br> a Drive folder.">구글 드라이브를<br> 폴더로 사용합니다.</h2>
-      <p data-en="It reads Google Docs, pdf, docx, epub, txt, md and srt, subfolders included.<br>Your place in each text is remembered. There is no account to make and nothing to sign in to.">구글 문서, pdf, docx, epub, txt, md, srt를 하위 폴더까지 읽습니다.<br>읽던 곳은 글마다 기억합니다. 계정을 만들거나 로그인할 일은 없습니다.</p>
+      <h2 data-ko="구글 드라이브를<br> 폴더로 사용합니다.">Your library is<br> a Drive folder.</h2>
+      <p data-ko="구글 문서, pdf, docx, epub, txt, md, srt를 하위 폴더까지 읽습니다.<br>읽던 곳은 글마다 기억합니다. 계정을 만들거나 로그인할 일은 없습니다.">It reads Google Docs, pdf, docx, epub, txt, md and srt, subfolders included.<br>Your place in each text is remembered. There is no account to make and nothing to sign in to.</p>
     </div>
     <ol class="steps">
-      <li><i>1</i><b data-en="Install">설치</b><span data-en="Get the APK and install it. The app tells you when there is an update.">APK를 받아 설치합니다. 업데이트는 앱이 알려 줍니다.</span></li>
-      <li><i>2</i><b data-en="Make a folder">폴더 만들기</b><span data-en="Put what you want to read in a Google Drive folder.">구글 드라이브 폴더에 읽을 글을 넣습니다.</span></li>
-      <li><i>3</i><b data-en="Share the link">링크로 공유</b><span data-en="Set sharing to “Anyone with the link” and copy the link.">공유를 “링크가 있는 모든 사용자”로 바꾸고 링크를 복사합니다.</span></li>
-      <li><i>4</i><b data-en="Paste">붙여넣기</b><span data-en="Tap ○ in the app, paste the link and tap Save.">앱의 ○를 눌러 링크를 넣고 Save를 누릅니다.</span></li>
+      <li><i>1</i><b data-ko="설치">Install</b><span data-ko="APK를 받아 설치합니다. 업데이트는 앱이 알려 줍니다.">Get the APK and install it. The app tells you when there is an update.</span></li>
+      <li><i>2</i><b data-ko="폴더 만들기">Make a folder</b><span data-ko="구글 드라이브 폴더에 읽을 글을 넣습니다.">Put what you want to read in a Google Drive folder.</span></li>
+      <li><i>3</i><b data-ko="링크로 공유">Share the link</b><span data-ko="공유를 “링크가 있는 모든 사용자”로 바꾸고 링크를 복사합니다.">Set sharing to “Anyone with the link” and copy the link.</span></li>
+      <li><i>4</i><b data-ko="붙여넣기">Paste</b><span data-ko="앱의 ○를 눌러 링크를 넣고 Save를 누릅니다.">Tap ○ in the app, paste the link and tap Save.</span></li>
     </ol>
   </div>
-  <div class="stage"><div class="dev"><div class="screen" role="img" aria-label="폴더 안의 글이 줄지어 있는 목록 화면" data-en-label="List screen showing the texts in the folder"><div class="lib" data-lib="8"></div></div></div></div>
+  <div class="stage"><div class="dev"><div class="screen" role="img" aria-label="List screen showing the texts in the folder" data-ko-label="폴더 안의 글이 줄지어 있는 목록 화면"><div class="lib" data-lib="8"></div></div></div></div>
 </section>
 
 <section class="phone" id="phone" data-lit>
@@ -461,37 +461,37 @@
     <div class="scr" id="phone-scr">
       <div class="pg on" data-pg="read"><div class="n" id="pn"></div><div class="s" id="pt" aria-live="polite"></div><div class="c" data-now></div></div>
       <div class="pg" data-pg="list"><div class="lib" data-lib="11"></div></div>
-      <div class="pg" data-pg="set"><div class="set"><div class="hd"><b style="font-weight:300">↰</b><i>Settings</i><b style="font-weight:300">Save</b></div><div>Google Drive URL</div><div class="f" data-en="Shared folder URL">구글 드라이브 공유 폴더 URL</div></div></div>
+      <div class="pg" data-pg="set"><div class="set"><div class="hd"><b style="font-weight:300">↰</b><i>Settings</i><b style="font-weight:300">Save</b></div><div>Google Drive URL</div><div class="f" data-ko="구글 드라이브 공유 폴더 URL">Shared folder URL</div></div></div>
       <div class="pg" data-pg="pic"><div class="n">6</div><img src="img/foucault.svg" width="300" height="300" alt="Michel Foucault, 1974"><div class="c" data-now></div></div>
-      <div class="pg" data-pg="clock"><div class="big num" data-now></div><div class="s" data-en="Down, down, down.">달은 지금 긴 산허리에 걸려 있다.</div></div>
-      <button type="button" class="tap" id="ptap" aria-label="다음 문장" data-en-label="Next sentence"></button>
+      <div class="pg" data-pg="clock"><div class="big num" data-now></div><div class="s" data-ko="달은 지금 긴 산허리에 걸려 있다.">Down, down, down.</div></div>
+      <button type="button" class="tap" id="ptap" aria-label="Next sentence" data-ko-label="다음 문장"></button>
     </div></div></div>
   <div class="guide">
     <div>
-      <h2 data-en="On a phone, the page turns black">폰에서는 바탕이 검어집니다</h2>
-      <p class="src" data-en="The app notices a glowing screen and switches to white text on black. There is nothing to set. Any phone with Android 11 or later will do.">빛나는 화면이면 앱이 알아서 검은 바탕에 흰 글자로 바꿉니다. 따로 고를 것은 없습니다. 안드로이드 11 이상이면 됩니다.</p>
+      <h2 data-ko="폰에서는 바탕이 검어집니다">On a phone, the page turns black</h2>
+      <p class="src" data-ko="빛나는 화면이면 앱이 알아서 검은 바탕에 흰 글자로 바꿉니다. 따로 고를 것은 없습니다. 안드로이드 11 이상이면 됩니다.">The app notices a glowing screen and switches to white text on black. There is nothing to set. Any phone with Android 11 or later will do.</p>
     </div>
     <ul class="acts" id="pacts">
-      <li><button type="button" data-to="read" aria-pressed="true"><b data-en="Reading">읽기</b><span data-en="Still one sentence, with the same places to tap">폰에서도 한 문장. 누르는 자리도 같습니다</span><i aria-hidden="true">→</i></button></li>
-      <li><button type="button" data-to="list" aria-pressed="false"><b data-en="List">목록</b><span data-en="Add the same folder link and the same texts appear">같은 폴더 링크를 넣으면 같은 글이 보입니다</span><i aria-hidden="true">→</i></button></li>
-      <li><button type="button" data-to="set" aria-pressed="false"><b data-en="Settings">설정</b><span data-en="One folder link is all it asks for">폴더 링크 하나만 넣습니다</span><i aria-hidden="true">→</i></button></li>
-      <li><button type="button" data-to="pic" aria-pressed="false"><b data-en="Pictures">사진</b><span data-en="Pictures in an epub are not inverted">epub 속 사진은 뒤집지 않고 그대로 보여 줍니다</span><i aria-hidden="true">→</i></button></li>
-      <li><button type="button" data-to="clock" aria-pressed="false"><b data-en="Clock">시계</b><span data-en="Drifts by every 15 minutes, with no screen flash">15분마다 지나갑니다. 화면은 깜빡이지 않습니다</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="read" aria-pressed="true"><b data-ko="읽기">Reading</b><span data-ko="폰에서도 한 문장. 누르는 자리도 같습니다">Still one sentence, with the same places to tap</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="list" aria-pressed="false"><b data-ko="목록">List</b><span data-ko="같은 폴더 링크를 넣으면 같은 글이 보입니다">Add the same folder link and the same texts appear</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="set" aria-pressed="false"><b data-ko="설정">Settings</b><span data-ko="폴더 링크 하나만 넣습니다">One folder link is all it asks for</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="pic" aria-pressed="false"><b data-ko="사진">Pictures</b><span data-ko="epub 속 사진은 뒤집지 않고 그대로 보여 줍니다">Pictures in an epub are not inverted</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="clock" aria-pressed="false"><b data-ko="시계">Clock</b><span data-ko="15분마다 지나갑니다. 화면은 깜빡이지 않습니다">Drifts by every 15 minutes, with no screen flash</span><i aria-hidden="true">→</i></button></li>
     </ul>
   </div>
 </section>
 
 <section class="know" id="faq">
-  <h2 data-en="Before you install">설치하기 전에</h2>
+  <h2 data-ko="설치하기 전에">Before you install</h2>
   <dl>
-    <div><dt data-en="Can others see my folder?">다른 사람이 내 폴더를 볼 수 있나요?</dt>
-      <dd data-en="Yes, anyone who knows the link can. Put in only what you don’t mind being public.">링크를 아는 사람은 볼 수 있습니다. 공개돼도 괜찮은 글만 넣어 주세요.</dd></div>
-    <div><dt data-en="Which devices does it run on?">어떤 기기에서 되나요?</dt>
-      <dd data-en="Android 11 or later. It was tuned on a Boox Poke4 Lite and a Nothing Phone (2a). It isn’t on the Play Store.">Android 11 이상에서 됩니다. Boox Poke4 Lite와 Nothing Phone (2a)에서 다듬었습니다. Play 스토어에는 없습니다.</dd></div>
-    <div><dt data-en="The app stops on my Boox">Boox에서 앱이 멈춰요</dt>
-      <dd data-en="Boox freezes new apps automatically. Under Settings → Apps → ❄, turn off <em>Automatically enable freezing after installing an app</em>.">Boox는 새로 설치한 앱을 자동으로 얼립니다. 설정 → 앱 → ❄에서 <em>Automatically enable freezing after installing an app</em>을 꺼 주세요.</dd></div>
-    <div><dt data-en="My work or school folder won’t open">회사나 학교 계정 폴더가 안 열려요</dt>
-      <dd data-en="Your admin may have blocked link sharing. Folders shared only with specific people can’t be read either.">관리자가 링크 공유를 막아 두었을 수 있습니다. 특정 사용자에게만 공유한 폴더도 읽을 수 없습니다.</dd></div>
+    <div><dt data-ko="다른 사람이 내 폴더를 볼 수 있나요?">Can others see my folder?</dt>
+      <dd data-ko="링크를 아는 사람은 볼 수 있습니다. 공개돼도 괜찮은 글만 넣어 주세요.">Yes, anyone who knows the link can. Put in only what you don’t mind being public.</dd></div>
+    <div><dt data-ko="어떤 기기에서 되나요?">Which devices does it run on?</dt>
+      <dd data-ko="Android 11 이상에서 됩니다. Boox Poke4 Lite와 Nothing Phone (2a)에서 다듬었습니다. Play 스토어에는 없습니다.">Android 11 or later. It was tuned on a Boox Poke4 Lite and a Nothing Phone (2a). It isn’t on the Play Store.</dd></div>
+    <div><dt data-ko="Boox에서 앱이 멈춰요">The app stops on my Boox</dt>
+      <dd data-ko="Boox는 새로 설치한 앱을 자동으로 얼립니다. 설정 → 앱 → ❄에서 <em>Automatically enable freezing after installing an app</em>을 꺼 주세요.">Boox freezes new apps automatically. Under Settings → Apps → ❄, turn off <em>Automatically enable freezing after installing an app</em>.</dd></div>
+    <div><dt data-ko="회사나 학교 계정 폴더가 안 열려요">My work or school folder won’t open</dt>
+      <dd data-ko="관리자가 링크 공유를 막아 두었을 수 있습니다. 특정 사용자에게만 공유한 폴더도 읽을 수 없습니다.">Your admin may have blocked link sharing. Folders shared only with specific people can’t be read either.</dd></div>
   </dl>
 </section>
 </main>
@@ -501,40 +501,40 @@
   <div class="spec">
     <h3>Spec</h3>
     <dl>
-      <div><dt data-en="Version">버전</dt><dd id="spVer">—</dd></div>
-      <div><dt data-en="Released">나온 날</dt><dd id="spDay">—</dd></div>
-      <div><dt data-en="Size">크기</dt><dd id="spSize">—</dd></div>
-      <div><dt data-en="Requires">기기</dt><dd data-en="Android 11 or later">Android 11 이상</dd></div>
-      <div><dt data-en="Price">값</dt><dd data-en="Free">무료</dd></div>
-      <div><dt data-en="Sign-in">로그인</dt><dd data-en="None">없음</dd></div>
+      <div><dt data-ko="버전">Version</dt><dd id="spVer">—</dd></div>
+      <div><dt data-ko="나온 날">Released</dt><dd id="spDay">—</dd></div>
+      <div><dt data-ko="크기">Size</dt><dd id="spSize">—</dd></div>
+      <div><dt data-ko="기기">Requires</dt><dd data-ko="Android 11 이상">Android 11 or later</dd></div>
+      <div><dt data-ko="값">Price</dt><dd data-ko="무료">Free</dd></div>
+      <div><dt data-ko="로그인">Sign-in</dt><dd data-ko="없음">None</dd></div>
     </dl>
   </div>
   <div class="end label">
     <a href="https://www.panopt.net/" target="_blank" rel="noopener">panopt.net</a>
-    <button type="button" id="licOpen" aria-haspopup="dialog" data-en="Licenses">라이선스</button>
+    <button type="button" id="licOpen" aria-haspopup="dialog" data-ko="라이선스">Licenses</button>
   </div>
 </footer>
 
 <dialog id="lic" aria-labelledby="licT">
-  <div class="hd"><h2 id="licT" data-en="Licenses">라이선스</h2><button type="button" id="licClose">Close</button></div>
+  <div class="hd"><h2 id="licT" data-ko="라이선스">Licenses</h2><button type="button" id="licClose">Close</button></div>
   <p>30EBSE © artbrain</p>
-  <h3 data-en="In the app">앱</h3>
+  <h3 data-ko="앱">In the app</h3>
   <dl>
-    <div class="j"><dt>에이투지체 (A2Z)</dt><dd>© 2026 PT&amp;</dd></div>
+    <div class="j"><dt data-ko="에이투지체 (A2Z)">A2Z</dt><dd>© 2026 PT&amp;</dd></div>
     <div><dt>Geist Mono</dt><dd>© 2024 The Geist Project Authors<br><a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
     <div class="j"><dt>PdfBox-Android</dt><dd>© Tom Roush and contributors</dd></div>
     <div class="j"><dt>OkHttp</dt><dd>© Square, Inc.</dd></div>
     <div class="j"><dt>AndroidX</dt><dd>© The Android Open Source Project</dd></div>
     <div><dt>Kotlin Coroutines</dt><dd>© JetBrains s.r.o. and contributors<br><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a></dd></div>
-    <div><dt>juniversalchardet</dt><dd><a href="https://github.com/albfernandez/juniversalchardet" target="_blank" rel="noopener" data-en="Source code">소스 코드</a><br><a href="https://www.mozilla.org/en-US/MPL/1.1/" target="_blank" rel="noopener">Mozilla Public License 1.1</a></dd></div>
+    <div><dt>juniversalchardet</dt><dd><a href="https://github.com/albfernandez/juniversalchardet" target="_blank" rel="noopener" data-ko="소스 코드">Source code</a><br><a href="https://www.mozilla.org/en-US/MPL/1.1/" target="_blank" rel="noopener">Mozilla Public License 1.1</a></dd></div>
   </dl>
-  <h3 data-en="On this page">이 페이지</h3>
+  <h3 data-ko="이 페이지">On this page</h3>
   <dl>
-    <div><dt data-en="A2Z">에이투지체</dt><dd>© 2026 PT&amp;<br><a href="font/OFL-a2z.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
-    <div><dt data-en="Kakao Small Sans">카카오 작은글씨</dt><dd>© 2024 The Kakao Small Sans Project Authors<br><a href="font/OFL-kakao-small-sans.txt" target="_blank">SIL Open Font License 1.1</a></dd></div>
+    <div><dt data-ko="에이투지체">A2Z</dt><dd>© 2026 PT&amp;<br><a href="font/OFL-a2z.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
+    <div><dt data-ko="카카오 작은글씨">Kakao Small Sans</dt><dd>© 2024 The Kakao Small Sans Project Authors<br><a href="font/OFL-kakao-small-sans.txt" target="_blank">SIL Open Font License 1.1</a></dd></div>
     <div><dt>Geist Mono</dt><dd>© 2024 The Geist Project Authors<br><a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
-    <div><dt data-en="Sample texts">예시 글</dt><dd data-en="Alice’s Adventures in Wonderland, Lewis Carroll. Public domain.">이효석 「메밀꽃 필 무렵」. 저작권 보호 기간이 끝난 글입니다.</dd></div>
-    <div><dt data-en="Photo on the phone">폰 화면의 사진</dt><dd>Michel Foucault, 1974. Arquivo Nacional (Brasil)<br><a href="https://commons.wikimedia.org/wiki/File:Michel_Foucault_1974_Brasil.jpg" target="_blank" rel="noopener">Public domain</a></dd></div>
+    <div><dt data-ko="예시 글">Sample texts</dt><dd data-ko="이효석 「메밀꽃 필 무렵」. 저작권 보호 기간이 끝난 글입니다.">Alice’s Adventures in Wonderland, Lewis Carroll. Public domain.</dd></div>
+    <div><dt data-ko="폰 화면의 사진">Photo on the phone</dt><dd>Michel Foucault, 1974. Arquivo Nacional (Brasil)<br><a href="https://commons.wikimedia.org/wiki/File:Michel_Foucault_1974_Brasil.jpg" target="_blank" rel="noopener">Public domain</a></dd></div>
   </dl>
 </dialog>
 
@@ -580,7 +580,7 @@
     ko:{title:'30EBSE — 독서를 한 문장씩 한다면?', desc:'한 쪽에 문장 하나만 놓는 e-ink 리더. 구글 드라이브 폴더에 넣어 둔 글을 로그인 없이 읽습니다.', cap:n=>`책 한 쪽을 펴면<br> ${n} 문장이<br> 한꺼번에 보입니다.`},
     en:{title:'30EBSE — One sentence at a time?', desc:'An e-ink reader that puts a single sentence on each page. It reads the texts in your Google Drive folder, no sign-in.', cap:n=>`${n[0].toUpperCase()+n.slice(1)}<br> sentences<br> all<br> at once.`}
   };
-  let lang = 'ko';
+  let lang = 'en';
   const now = () => { const d = new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
 
   /* ---- 첫 화면 ----
@@ -774,14 +774,14 @@
   $('lic').onclick = e => { if (e.target === $('lic')) $('lic').close(); };   /* 창 바깥을 눌러도 닫힌다 */
 
   /* ---- KO / EN ---- */
-  /* 처음은 한글이다. 본문에 한글이 적혀 있고 영어는 data-en 에 있다 */
-  document.querySelectorAll('[data-en]').forEach(el => el.dataset.ko = el.innerHTML);
-  document.querySelectorAll('[data-en-label]').forEach(el => el.dataset.koLabel = el.getAttribute('aria-label'));
+  /* 처음은 영어다. 본문에 영어가 적혀 있고 한글은 data-ko 에 있다 */
+  document.querySelectorAll('[data-ko]').forEach(el => el.dataset.en = el.innerHTML);
+  document.querySelectorAll('[data-ko-label]').forEach(el => el.dataset.enLabel = el.getAttribute('aria-label'));
   function setLang(l, save){
     lang = l; const en = l === 'en';
     document.documentElement.lang = l;
-    document.querySelectorAll('[data-en]').forEach(el => el.innerHTML = en ? el.dataset.en : el.dataset.ko);
-    document.querySelectorAll('[data-en-label]').forEach(el => el.setAttribute('aria-label', en ? el.dataset.enLabel : el.dataset.koLabel));
+    document.querySelectorAll('[data-ko]').forEach(el => el.innerHTML = en ? el.dataset.en : el.dataset.ko);
+    document.querySelectorAll('[data-ko-label]').forEach(el => el.setAttribute('aria-label', en ? el.dataset.enLabel : el.dataset.koLabel));
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
     document.title = META[l].title;
     document.querySelector('meta[name=description]').content = META[l].desc;
@@ -793,7 +793,7 @@
   document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang, true));
   let start = new URLSearchParams(location.search).get('lang');
   if (!start) try { start = localStorage.getItem('lang'); } catch(e) {}
-  setLang(start === 'en' ? 'en' : 'ko');
+  setLang(start === 'ko' ? 'ko' : 'en');
   document.fonts.ready.then(() => { measure(); draw(P); });
 </script>
 </body>
