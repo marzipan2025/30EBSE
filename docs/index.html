@@ -321,7 +321,7 @@
   .fr>svg *{vector-effect:non-scaling-stroke}
   .fr text{font:400 14.5px var(--app);fill:var(--ink);stroke:none}
   .fr .h2{font-size:17px}
-  .fr .off{opacity:.4}   /* 이 단계에서 쓰지 않는 것은 흐리게, 이름 대신 막대로 */
+  .fr>svg .off{opacity:.4}   /* 이 단계에서 쓰지 않는 것은 흐리게, 이름 대신 막대로 */
   .fr .grab{stroke:var(--edge);stroke-width:2.5px}
   .fr .bar{stroke:rgba(29,26,22,.08);stroke-width:7px;stroke-linecap:butt}
   .fr .bg{stroke:var(--line)}
@@ -333,9 +333,9 @@
   .fr .ic{stroke-width:1.25px}   /* 아이콘은 24 격자에 그리고 굵기를 하나로 맞춘다 */
   .fr .sq{fill:var(--soft);stroke:none}
   .fr .cut{stroke:var(--bright);stroke-width:1.5px}
-  .shot .lib .ft,.shot .lib .row:nth-child(n+5){display:none}
+  .shot .lib .ft{display:none}
   .shot .lib .row{flex:none;height:13.3cqw}
-  .shot .lib .set::before,.shot .sv::before{content:"";position:absolute;inset:-.35em -.4em;background:radial-gradient(circle,currentColor .21cqw,transparent .27cqw) 0 0/1.03cqw 1.03cqw;opacity:.5}   /* 그림 속 점(#dots)과 같은 크기·간격 */
+  .shot [data-lib=before] .set::before,.shot .sv::before{content:"";position:absolute;inset:-.35em -.4em;background:radial-gradient(circle,currentColor .21cqw,transparent .27cqw) 0 0/1.03cqw 1.03cqw;opacity:.5}   /* 그림 속 점(#dots)과 같은 크기·간격 */
 
   .flip,.say{position:relative}   /* 폰의 그림자가 글자 위로 올라오지 않게 */
   .flip{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font:italic 200 14px/1 var(--ui)}
@@ -583,11 +583,12 @@
         <div class="fr"><svg viewBox="78.500 9 243 480"><rect class="bg" x="92.500" y="30.500" width="215" height="31" rx="15.500"/><g class="ic" transform="translate(96.5 90.5) scale(0.7917)"><path class="sq" d="M3 7a2 2 0 0 1 2-2h4.200a2 2 0 0 1 1.500.7L12 7.200h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g><text x="130" y="105">Book folder</text><g class="ic off" transform="translate(97.0 135.0) scale(0.75)"><path class="sq" d="M3 7a2 2 0 0 1 2-2h4.200a2 2 0 0 1 1.500.7L12 7.200h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g><path class="bar" d="M130 144h112"/><g class="ic off" transform="translate(97.0 179.0) scale(0.75)"><path class="sq" d="M3 7a2 2 0 0 1 2-2h4.200a2 2 0 0 1 1.500.7L12 7.200h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g><path class="bar" d="M130 188h74"/><circle class="hot" cx="298" cy="100" r="13"/><g class="ic" transform="translate(290.5 92.5) scale(0.625)"><circle class="fill" cx="5" cy="12" r="1.800"/><circle class="fill" cx="12" cy="12" r="1.800"/><circle class="fill" cx="19" cy="12" r="1.800"/></g><rect class="win" x="83.500" y="276" width="233" height="207" rx="22"/><path class="grab" d="M183 284h34"/><g class="ic" transform="translate(98.0 298.0) scale(0.8333)"><path class="sq" d="M3 7a2 2 0 0 1 2-2h4.200a2 2 0 0 1 1.500.7L12 7.200h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g><text x="132" y="314" class="h2">Book folder</text><g class="ic off" transform="translate(99.0 347.0) scale(0.75)"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 19v-1.200c0-2.700 3-4.300 6.500-4.300s6.500 1.600 6.500 4.300V19zM19 8v6M16 11h6"/></g><path class="bar" d="M132 356h52"/><rect class="hot" x="84" y="382" width="232" height="36"/><g class="ic" transform="translate(98.5 390.5) scale(0.7917)"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 19v-1.200c0-2.700 3-4.300 6.500-4.300s6.500 1.600 6.500 4.300V19zM14.500 4.700a3.600 3.600 0 0 1 0 6.600M17.300 14.100c2.400.6 4.200 1.900 4.200 3.700V19h-2.500"/></g><text x="132" y="405" data-ko="액세스 관리">Manage access</text><g class="ic off" transform="translate(99.0 435.0) scale(0.75)"><path d="M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17.100 6.700 20l1.100-6L3.400 9.800l6-.8z"/></g><path class="bar" d="M132 444h78"/></svg></div>
         <div class="fr"><svg viewBox="78.500 9 243 480"><text x="98" y="60" class="h2" data-ko="일반 액세스">General access</text><g class="ic off" transform="translate(98.5 102.5) scale(0.7917)"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></g><text x="132" y="117" class="off" data-ko="제한됨">Restricted</text><rect class="hot" x="78" y="136" width="244" height="50"/><g class="ic" transform="translate(98.0 151.0) scale(0.8333)"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.800" ry="9"/><path d="M3.500 9.200h17M3.500 14.800h17"/></g><text x="132" y="166" data-ko="링크가 있는 모든 사용자">Anyone with the link</text><g class="ic" transform="translate(294.0 152.0) scale(0.75)"><path d="M5 12.600l4.600 4.600L19.200 7.400"/></g></svg></div>
         <div class="fr"><svg viewBox="78.500 9 243 480"><rect class="bg" x="92.500" y="30.500" width="215" height="31" rx="15.500"/><g class="ic" transform="translate(96.5 90.5) scale(0.7917)"><path class="sq" d="M3 7a2 2 0 0 1 2-2h4.200a2 2 0 0 1 1.500.7L12 7.200h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g><text x="130" y="105">Book folder</text><g class="ic off" transform="translate(97.0 135.0) scale(0.75)"><path class="sq" d="M3 7a2 2 0 0 1 2-2h4.200a2 2 0 0 1 1.500.7L12 7.200h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g><path class="bar" d="M130 144h112"/><g class="ic off" transform="translate(97.0 179.0) scale(0.75)"><path class="sq" d="M3 7a2 2 0 0 1 2-2h4.200a2 2 0 0 1 1.500.7L12 7.200h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g><path class="bar" d="M130 188h74"/><circle class="hot" cx="298" cy="100" r="13"/><g class="ic" transform="translate(290.5 92.5) scale(0.625)"><circle class="fill" cx="5" cy="12" r="1.800"/><circle class="fill" cx="12" cy="12" r="1.800"/><circle class="fill" cx="19" cy="12" r="1.800"/></g><rect class="win" x="83.500" y="276" width="233" height="207" rx="22"/><path class="grab" d="M183 284h34"/><g class="ic" transform="translate(98.0 298.0) scale(0.8333)"><path class="sq" d="M3 7a2 2 0 0 1 2-2h4.200a2 2 0 0 1 1.500.7L12 7.200h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g><text x="132" y="314" class="h2">Book folder</text><g class="ic off" transform="translate(99.0 347.0) scale(0.75)"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 19v-1.200c0-2.700 3-4.300 6.500-4.300s6.500 1.600 6.500 4.300V19zM14.500 4.700a3.600 3.600 0 0 1 0 6.600M17.300 14.100c2.400.6 4.200 1.900 4.200 3.700V19h-2.500"/></g><path class="bar" d="M132 356h84"/><rect class="hot" x="84" y="382" width="232" height="36"/><g class="ic" transform="translate(98.5 390.5) scale(0.7917)"><path d="M10.500 7.500H7.500a4.500 4.500 0 0 0 0 9h3M13.500 7.500h3a4.500 4.500 0 0 1 0 9h-3M8.500 12h7"/></g><text x="132" y="405" data-ko="링크 복사">Copy link</text><g class="ic off" transform="translate(99.0 435.0) scale(0.75)"><rect x="3.500" y="3.500" width="17" height="17" rx="2"/><path d="M7.500 16.500l.6-2.700 6.600-6.600 2.100 2.100-6.600 6.600zM13 16.500h4"/></g><path class="bar" d="M132 444h56"/></svg></div>
-        <div class="fr"><div class="lib" data-lib></div></div>
+        <div class="fr"><div class="lib" data-lib="before"></div></div>
         <div class="fr"><div class="cfg"><b class="g back">↰</b><div class="g ti">Settings</div><div class="g sv">Save</div><div class="lb">Google Drive URL</div><div class="f">https://drive.google.com/drive/folders/1aB2…</div></div></div>
+        <div class="fr"><div class="lib" data-lib="after"></div></div>
         </div></div>
       </div>
-      <div class="flip"><button type="button" id="tPv" aria-label="Previous step" data-ko-label="이전 단계">←</button><span id="tNo">1/7</span><button type="button" id="tNx" aria-label="Next step" data-ko-label="다음 단계">→</button></div>
+      <div class="flip"><button type="button" id="tPv" aria-label="Previous step" data-ko-label="이전 단계">←</button><span id="tNo">1/8</span><button type="button" id="tNx" aria-label="Next step" data-ko-label="다음 단계">→</button></div>
       <div class="say" aria-live="polite">
         <div class="on"><h3 data-ko="폴더 만들기">Create a folder</h3><p data-ko="구글 드라이브 앱 오른쪽 아래의 +를 누르고 폴더 만들기를 고릅니다.">In the Google Drive app, tap + at the bottom right and choose Create folder.</p></div>
         <div class=""><h3 data-ko="이름 짓기">Name it</h3><p data-ko="이름은 아무거나 괜찮습니다. 만든 폴더에 읽을 글을 넣습니다.">Any name will do. Put the texts you want to read in the new folder.</p></div>
@@ -595,7 +596,8 @@
         <div class=""><h3 data-ko="전체 공유로 바꾸기">Open it to everyone</h3><p data-ko="일반 액세스를 “제한됨”&#8288;에서 “링크가 있는 모든 사용자”&#8288;로 바꿉니다.">Under General access, change “Restricted” to “Anyone with the link”.</p></div>
         <div class=""><h3 data-ko="링크 복사하기">Copy the link</h3><p data-ko="다시 폴더 옆의 점 세 개를 누르고 링크 복사를 고릅니다.">Tap the three dots again and choose Copy link.</p></div>
         <div class=""><h3 data-ko="앱에서 설정 열기">Open Settings in the app</h3><p data-ko="30EBSE 목록의 오른쪽 위에 있는 ○를 누릅니다.">In 30EBSE, tap ○ at the top right of the list.</p></div>
-        <div class=""><h3 data-ko="주소 넣기">Paste the address</h3><p data-ko="복사한 주소를 붙여 넣고 Save를 누릅니다. 폴더의 글이 목록에 나타납니다.">Paste the link you copied and tap Save. Your texts appear in the list.</p></div>
+        <div class=""><h3 data-ko="주소 넣기">Paste the address</h3><p data-ko="복사한 주소를 붙여 넣고 Save를 누릅니다.">Paste the link you copied and tap Save.</p></div>
+        <div class=""><h3 data-ko="목록 확인하기">Check the list</h3><p data-ko="폴더에 넣은 글이 목록에 들어와 있습니다. 흐린 이름은 아직 받지 않은 글입니다. 누르면 받아서 엽니다.">The texts in your folder are now in the list. Faint names are not downloaded yet. Tap one to download and open it.</p></div>
       </div>
     </div>
   </div>
@@ -938,12 +940,14 @@
     ko:[['메밀꽃 필 무렵',4],['운수 좋은 날.txt',3],['날개',7],['동백꽃.docx',3],['독서 노트',12],['감자.txt',2],['벙어리 삼룡이',5],['배따라기.pdf',9],['봄봄'],['회의록 12월'],['산골 나그네.txt']],
     en:[['Alice’s Adventures in Wonderland',17],['Frankenstein.txt',44],['Walden',65],['The Time Machine.pdf',20],['Reading notes',12],['Dubliners.docx',39],['Jane Eyre',108],['Emma.txt',90],['Dracula'],['Minutes, December'],['Persuasion.txt']]
   };
+  /* 폴더 연결 단계의 목록 — 연결 전에는 앱에 든 안내 둘뿐이고, 연결하면 폴더의 글이 그 앞에 들어온다. 받은 글에는 무게와 × 가 붙고, 받지 않은 글은 이름만 흐리다 */
+  const linked = when => [...(when === 'after' ? LIB[lang].slice(0, 6).map(([t,w], i) => i < 4 ? [t,w] : [t]) : []), ...(lang === 'ko' ? ['GUIDE(KOR)','GUIDE(ENG)'] : ['GUIDE(ENG)','GUIDE(KOR)']).map(t => [t, ''])];
   function lists(){
     document.querySelectorAll('[data-lib]').forEach(el => {
       /* 칸은 44.8dp — 머리와 발 사이에 들어가는 만큼만 놓는다 */
-      const app = el.closest('.app'), rows = LIB[lang].slice(0, Math.floor((app.clientHeight*.7/dp(app)-56)/44.8));
+      const app = el.closest('.app'), rows = el.dataset.lib ? linked(el.dataset.lib) : LIB[lang].slice(0, Math.floor((app.clientHeight*.7/dp(app)-56)/44.8));
       el.innerHTML = '<div class="hd"><span>30EBSE</span><b class="g set">○</b><b class="g redo">↩</b></div><div class="rows">'
-        + rows.map(([t,w]) => `<div class="row${w ? '' : ' off'}"><span class="t">${t}</span><i class="m">${w || ''}</i><b class="x">${w ? '×' : ''}</b></div>`).join('')
+        + rows.map(([t,w]) => `<div class="row${w || w === '' ? '' : ' off'}"><span class="t">${t}</span><i class="m">${w || ''}</i><b class="x">${w ? '×' : ''}</b></div>`).join('')
         + '</div><div class="ft"><b class="g prev">←</b><div class="n">1/4</div><b class="g next">→</b></div>';
     });
   }
