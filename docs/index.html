@@ -68,7 +68,8 @@
     --small:var(--mono);
     --track:-.055em;
     --fit:7.8;
-    --H:min(calc(clamp(66px,7.2vw,200px)*var(--k)),calc((100vw - 2*var(--pad))/var(--fit)));   /* 첫 화면의 큰 글 */
+    --up:8px;                            /* 넓은 화면에서만 그만큼 더 크다 */
+    --H:min(calc(clamp(66px,7.2vw,200px)*var(--k) + var(--up)),calc((100vw - 2*var(--pad))/var(--fit)));   /* 첫 화면의 큰 글 */
     --ob:.046;   /* 큰 글자는 글자 안의 왼쪽 여백도 크다. 밑에 놓이는 작은 글자를 큰 글자 크기의 이만큼 오른쪽으로 옮겨 눈에 보이는 왼쪽 끝을 맞춘다. 거기서 2px 더 들인다 */
     --lh:1.08;
     --pad:clamp(24px,calc(1.7vw + 8px),36px);   /* 화면 좌우 여백 */
@@ -391,7 +392,7 @@
   dialog a{color:var(--ink);text-underline-offset:3px}
 
   @media (max-width:860px){
-    :root{--nav:50px;--S:14px}
+    :root{--nav:50px;--S:14px;--up:0px}
     .card .txt{--n:clamp(38px,10.2vw,72px);grid-template-columns:minmax(0,1fr);row-gap:18px}
     .spec{grid-template-columns:minmax(0,1fr);gap:14px}
     html[lang=ko]{--S:13px}
@@ -750,6 +751,7 @@
     const nav = $('bar').offsetHeight, mid = nav + (vh-nav)/2, ans = $('answer');
     let W = Math.min(vw*(wide ? .7 : .76), 2*(mid-at-line*.5)*DEV.ar);
     if ((vw-W)/2 < ans.offsetLeft+ans.offsetWidth+16) W = Math.min(W, 2*(ans.offsetTop-10-mid)*DEV.ar);
+    if (wide) W *= .8;   /* 넓은 화면에서는 책상이 넉넉히 보이게 물러난다 */
     W = Math.max(120, W);
     const H = W/DEV.ar;
     desk.style.setProperty('--w', W+'px');
