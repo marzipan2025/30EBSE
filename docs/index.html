@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100;0,300;1,100;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100;0,200;0,300;0,500;1,100;1,300&display=swap" rel="stylesheet">
 <link rel="preload" href="font/a2z-100.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /*
@@ -106,6 +106,9 @@
   h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
   h1,h2,h3{text-wrap:balance}
   h1,h2{font-family:var(--head);font-weight:100;font-size:var(--L);letter-spacing:var(--track);line-height:var(--lh)}
+  /* ONE 만 한 단계 굵게, 자간은 글자 폭의 10% 넓게. 마지막 글자 뒤는 넓히지 않는다 */
+  .one{font-weight:200;letter-spacing:calc(var(--track) + .055em);margin-right:-.055em}
+  .acts .one{font-weight:500;letter-spacing:.06em;margin-right:-.06em}
   section h2{margin-top:calc(var(--trim)*-1)}
   html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] .cap{word-spacing:.03em}
   h3{font-family:var(--big);font-weight:300;font-size:var(--S);line-height:1.7}
@@ -463,19 +466,19 @@
     <div class="sheet" id="sheet" aria-hidden="true"></div>
 
     <div class="ask" id="ask">
-      <h1 data-ko="독서를<br> 한 문장씩<br> 한다면?">ONE<br> sentence<br> at<br> a time?</h1>
+      <h1 data-ko="독서를<br> 한 문장씩<br> 한다면?"><strong class="one">ONE</strong><br> sentence<br> at<br> a time?</h1>
     </div>
     <p class="answer" id="answer" data-ko="30EBSE는 이 질문에서 시작한<br>e-ink 리더입니다.">30EBSE is an e-ink reader<br>that grew out of that question.</p>
 
     <p class="cap" id="cap1"></p>
-    <p class="cap" id="cap2" data-ko="눈은<br> 그 중 하나만<br> 읽습니다.">We take in<br> only ONE.</p>
-    <p class="cap" id="cap3" data-ko="한 문장만 봐도<br> 되지 않을까요?">Wouldn’t<br> ONE be<br> enough?</p>
+    <p class="cap" id="cap2" data-ko="눈은<br> 그 중 하나만<br> 읽습니다.">We take in<br> only <strong class="one">ONE</strong>.</p>
+    <p class="cap" id="cap3" data-ko="한 문장만 봐도<br> 되지 않을까요?">Wouldn’t<br> <strong class="one">ONE</strong> be<br> enough?</p>
   </div>
 </section>
 
 <section class="decide" id="decide">
   <div class="left"><div class="stick">
-    <h2 data-ko="한 문장 규칙은<br> 다음과 같습니다.">ONE sentence,<br> five rules.</h2>
+    <h2 data-ko="한 문장 규칙은<br> 다음과 같습니다."><strong class="one">ONE</strong> sentence,<br> five rules.</h2>
   </div></div>
   <div class="cards">
     <article class="card">
@@ -563,9 +566,9 @@
       <p class="src" data-ko="빛나는 화면이면 앱이 알아서 검은 바탕에 흰 글자로 바꿉니다. 따로 고를 것은 없습니다. 안드로이드 11 이상이면 됩니다.">The app notices a glowing screen and switches to white text on black. There is nothing to set. Any phone with Android 11 or later will do.</p>
     </div>
     <ul class="acts" id="pacts">
-      <li><button type="button" data-to="read" aria-pressed="true"><b data-ko="읽기">Reading</b><span data-ko="폰에서도 한 문장. 누르는 자리도 같습니다">Still ONE sentence, with the same places to tap</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="read" aria-pressed="true"><b data-ko="읽기">Reading</b><span data-ko="폰에서도 한 문장. 누르는 자리도 같습니다">Still <strong class="one">ONE</strong> sentence, with the same places to tap</span><i aria-hidden="true">→</i></button></li>
       <li><button type="button" data-to="list" aria-pressed="false"><b data-ko="목록">List</b><span data-ko="같은 폴더 링크를 넣으면 같은 글이 보입니다">Add the same folder link and the same texts appear</span><i aria-hidden="true">→</i></button></li>
-      <li><button type="button" data-to="set" aria-pressed="false"><b data-ko="설정">Settings</b><span data-ko="폴더 링크 하나만 넣습니다">ONE folder link is all it asks for</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="set" aria-pressed="false"><b data-ko="설정">Settings</b><span data-ko="폴더 링크 하나만 넣습니다"><strong class="one">ONE</strong> folder link is all it asks for</span><i aria-hidden="true">→</i></button></li>
       <li><button type="button" data-to="pic" aria-pressed="false"><b data-ko="사진">Pictures</b><span data-ko="epub 속 사진은 뒤집지 않고 그대로 보여 줍니다">Pictures in an epub are not inverted</span><i aria-hidden="true">→</i></button></li>
       <li><button type="button" data-to="clock" aria-pressed="false"><b data-ko="시계">Clock</b><span data-ko="15분마다 지나갑니다. 화면은 깜빡이지 않습니다">Drifts by every 15 minutes, with no screen flash</span><i aria-hidden="true">→</i></button></li>
     </ul>
