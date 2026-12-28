@@ -26,19 +26,27 @@
       카카오는 한글과 빈칸·문장부호만 맡는다(unicode-range). 고정폭 빈칸이 한글 사이에 끼면 벌어져 보인다.
     크기 — 큰 글자(--L)와 작은 글자(--S) 둘뿐이다. 중간은 쓰지 않는다. 한글 모드는 둘 다 영문 모드보다 작다.
       예외는 카드 숫자·맨 아래 이름(그림처럼 쓰는 숫자)과, 기기 화면·예시 칸 속 글(앱 화면을 그린 것).
+    앱 화면 — .app 안은 앱을 그대로 옮긴다. 1dp 가 --u 이고 크기·자리는 앱 코드의 dp 와 비율(위아래 15%, 글 상자 60%)이다.
+      번호·시각·기호는 Geist Mono 이탤릭 Thin, 본문은 에이투지체 Regular, 목록 제목은 기기 기본 글꼴 — 앱과 같다.
     나눔 — 좌우로 나눌 때는 늘 4:6 이다(--four). 제목·기기가 4, 설명·카드가 6.
     색 — 바탕은 둘뿐이다. --paper(밝은 베이지)와 --night(폰 구역의 어두운 색).
-      기기 몸체·화면·목업이 놓이는 자리도 모두 이 둘 중 하나로만 칠한다. 예외는 카드의 예시 칸(--bright)과 글 칸(--pale), 머리띠(--veil).
+      기기 몸체·목업이 놓이는 자리도 모두 이 둘 중 하나로만 칠한다. 예외는 e-ink 기기의 화면(--lit)과 카드의 예시 칸(--bright)과 글 칸(--pale), 머리띠(--veil).
       그러데이션은 쓰지 않는다. 그림자는 그린 기기에만, 넓고 연하게. 글자색 --ink 는 --night 와 같은 색이다.
   */
   @font-face{font-family:"A2Z";font-weight:100;src:url(font/a2z-100.woff2) format("woff2");font-display:swap}
   @font-face{font-family:"Kakao";font-weight:300;src:url(font/kakao-small-sans-300.woff2) format("woff2");font-display:swap;
     unicode-range:U+AC00-D7A3,U+3131-3163,U+20-22,U+27-29,U+2C,U+2E,U+3A-3B,U+3F,U+A0,U+B7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026}
+  @font-face{font-family:"A2Z";font-weight:400;src:url(font/a2z-400-ko.woff2) format("woff2");font-display:swap;unicode-range:U+AC00-D7A3}
+  @font-face{font-family:"A2Z";font-weight:400;src:url(font/a2z-400-latin.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E,U+A0-B7,U+2013-2026}
+  /* 구글 폰트의 Geist Mono 에는 ← → ↩ ↰ ○ 가 없다. 앱에 든 파일에서 기호까지 뽑아 쓴다 */
+  @font-face{font-family:"Geist UI";font-weight:100 400;src:url(font/geist-mono-ui.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Geist UI";font-weight:100 400;font-style:italic;src:url(font/geist-mono-italic-ui.woff2) format("woff2");font-display:swap}
 
   :root{
     --paper:#f8f3e9;
     --night:#1d1a16;
     --bright:#fffefa;
+    --lit:color-mix(in srgb,var(--paper),#fff 30%);        /* 그린 e-ink 기기의 화면. 베젤보다 살짝 밝다. 바탕이 이미 밝아 5% 로는 차이가 보이지 않는다 */
     --pale:#faf7f0;                    /* 카드의 글 칸. --paper 에 흰색 30% */
     --veil:rgba(228,224,214,.5);        /* 머리띠. --paper 위에 얹히면 꼭 4% 어둡다 */
     --veil-dark:rgba(27,24,20,.5);      /* 어두운 구역 위의 머리띠. --night 보다 4% 어둡다 */
@@ -51,7 +59,9 @@
     --light-soft:rgba(248,243,233,.7);
     --light-line:rgba(248,243,233,.26);
     --light-edge:rgba(248,243,233,.5);
-    --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --ui:"Geist UI","Geist Mono",system-ui,sans-serif;      /* 앱 화면의 번호·기호 */
+    --app:"A2Z","Apple SD Gothic Neo","Noto Sans KR",sans-serif;   /* 앱 화면의 본문 */
+    --mono:"Geist Mono","Geist UI",ui-monospace,SFMono-Regular,Menlo,monospace;
     --k:1;
     --head:var(--mono);
     --big:var(--mono);
@@ -76,8 +86,8 @@
     --k:.86;
     --head:"A2Z","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
     --S:12px;
-    --big:"Kakao","Geist Mono","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    --small:"Kakao","Geist Mono","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    --big:"Kakao","Geist Mono","Geist UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    --small:"Kakao","Geist Mono","Geist UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
     --track:-.045em;
     --fit:7.5;
     --ob:.037;
@@ -144,20 +154,43 @@
   /* 그린 기기 — e-ink 리더. 폭(--w) 하나로 전체가 정해진다 */
   .dev{position:relative;width:var(--w);aspect-ratio:740/1055;border-radius:calc(var(--w)*.045);background:var(--paper);box-shadow:0 0 0 1px var(--edge),0 calc(var(--w)*.07) calc(var(--w)*.14) rgba(48,38,30,.05),0 calc(var(--w)*.18) calc(var(--w)*.42) rgba(48,38,30,.1)}
   .dev .screen{position:absolute;left:8.1%;top:5.7%;width:83.8%;height:79.6%}
-  .screen{background:var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden;container-type:inline-size;color:var(--ink)}
+  .screen{background:var(--lit);box-shadow:0 0 0 1px var(--line);overflow:hidden;container-type:inline-size;color:var(--ink)}
+
+  /* 앱 화면 — e-ink(466dp 폭)와 폰(361dp 폭), 카드의 예시 칸이 같이 쓴다.
+     기호는 앱의 Glyph 처럼 먹의 끝과 가운데를 맞춘다. 옮기는 몫은 글꼴에서 잰 값(em) */
+  .app{--u:max(.2146cqw,.6px);--face:var(--lit)}
+  .scr.app{--u:max(.277cqw,.6px);--face:var(--night)}
+  .vis.app{--u:min(.2146cqw,1.5px);--face:var(--bright)}
+  .app .n,.app .c,.app .g,.app .big,.app .m{font-family:var(--ui);font-style:italic;font-weight:100;line-height:1;letter-spacing:0;white-space:nowrap}
+  .app .n,.app .c,.app .m,.app .ti{font-weight:200}   /* 앱은 Thin 이지만 이만큼 줄이면 획이 한 픽셀도 안 돼 사라진다. 보이는 농도를 맞춘다 */
+  .app .n,.app .c{position:absolute;left:0;right:0;text-align:center;font-size:calc(14*var(--u));opacity:.8;pointer-events:none}
+  .app .n{top:15%;transform:translateY(-50%)}.app .c{bottom:15%;transform:translateY(50%)}
+  .app .s{position:absolute;left:20%;right:20%;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--app);font-weight:400;font-size:calc(17*var(--u));line-height:1.859;pointer-events:none}
+  .app .s.cut{white-space:pre}   /* 줄은 앱처럼 우리가 끊는다 */
+  .app .big{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(120*var(--u));opacity:.35;pointer-events:none}
+  .app .g{position:absolute;font-size:calc(32*var(--u))}
+  .app .back{left:20%;top:15%;transform:translate(-.078em,-57.1%)}
+  .app .redo{right:20%;top:15%;transform:translate(-.015em,calc(2*var(--u) - 47.9%))}
+  .app .hint{left:0;right:0;text-align:center;top:calc(15% + 28*var(--u));font-size:calc(20*var(--u));transform:translateY(-47.9%);opacity:0;pointer-events:none}
+  .app .hint.on{opacity:1}
+  /* 띠 — 지나온 칸은 검게, 남은 칸은 점으로, 지금 칸은 네모로 세운다 */
+  .app .tl{position:absolute;left:27.5%;width:45%;top:82%;height:calc(10*var(--u));transform:translateY(-50%);display:flex;align-items:center;gap:calc(1.5*var(--u))}
+  .app .tl i{flex:1;height:max(1px,1.2*var(--u));background:currentColor}
+  .app .tl .now{height:auto;aspect-ratio:1;max-height:calc(10*var(--u));border:max(1px,1.5*var(--u)) solid;background:var(--face)}
+  .app .tl .now~i{background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 2px);opacity:.6}
   .stage{display:grid;place-items:start center;padding:var(--gap) 0;container-type:inline-size}
   .stage .dev{--w:min(86cqw,calc(var(--h)*740/1055))}
   .desk .dev{position:absolute;left:0;top:0;transform:translate(-50%,-45.5%)}
   .sheet{position:absolute;left:0;top:0;width:500px;transform-origin:0 0;color:var(--ink);visibility:hidden}
-  .sheet p{font-family:var(--big);font-size:calc(19px*var(--k));line-height:1.85;text-align:left}
-  html[lang=ko] .sheet p{font-size:18px;letter-spacing:-.02em}
+  .sheet p{font-family:var(--app);font-weight:400;font-size:calc(19px*var(--k));line-height:1.85;text-align:left}
+  html[lang=ko] .sheet p{font-size:18px}
   html[lang=en] .sheet p{font-size:16px;line-height:1.75}
   .sheet p+p{margin-top:1em}
   .sheet .keep{visibility:hidden}
   .solo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--sw);text-align:center;visibility:hidden}
-  .sheet .solo{font-size:var(--sf)!important;letter-spacing:-.04em!important;line-height:1.75!important;text-align:center;margin:0}
-  .fly{position:absolute;left:0;top:0;transform-origin:0 0;font-family:var(--big);white-space:pre;line-height:1}
-  .desk .n,.desk .c{opacity:0}
+  .sheet .solo{font-size:var(--sf)!important;line-height:1.859!important;text-align:center;margin:0}
+  .fly{position:absolute;left:0;top:0;transform-origin:0 0;font-family:var(--app);font-weight:400;white-space:pre;line-height:1}
+  .desk .app .n,.desk .app .c{opacity:0}
   /* 첫 화면의 큰 글 넷은 모두 1.5배. 기기 위로 겹친다. 줄은 정한 자리에서만 바뀌므로, 가장 긴 줄(--fit em)이 화면 폭을 넘지 않게 줄인다 */
   .ask h1,.cap{font-size:var(--H);white-space:nowrap}
   .ask{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 36px)}
@@ -169,32 +202,23 @@
   .decide .left{padding-right:var(--pad)}
   .decide .stick{position:sticky;top:calc(var(--nav) + var(--gap) - var(--trim))}
   .cards{padding-left:var(--pad);display:grid;gap:clamp(16px,1.7vw,28px)}
-  .card{border:1px solid var(--line)}
+  .card{border:1px solid var(--line);container-type:inline-size}
   .vis{aspect-ratio:2/1;position:relative;overflow:hidden;background:var(--bright);display:grid;place-items:center;font-family:var(--big)}
-  .v-ui,.v-clock{font-size:calc(clamp(15px,1.5vw,21px)*var(--k));line-height:1.75;text-align:center}
-  .v-ui .top{position:absolute;left:20%;right:20%;top:13%;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:22px;line-height:1}
-  .v-ui .top i{font-weight:300;font-size:14px;color:var(--soft)}
-  .v-ui .band{position:absolute;left:24%;right:24%;bottom:17%;height:9px;background:linear-gradient(var(--ink),var(--ink)) left center/62% 1px no-repeat,repeating-linear-gradient(90deg,var(--soft) 0 1px,transparent 1px 4px) center/100% 1px no-repeat}
-  .v-ui .band::after{content:"";position:absolute;left:62%;top:0;width:9px;height:9px;border:1px solid var(--ink);background:var(--bright)}
-  .v-clock{container-type:inline-size}
-  .card .v-clock .num{position:absolute;inset:0;display:grid;place-items:center;font-size:35cqw;letter-spacing:-.08em;line-height:1;opacity:.34}
-  .v-clock span{position:relative}
   /* 글 칸 — 왼쪽에 숫자, 오른쪽에 제목과 설명. 선 없이 자리로만 나눈다 */
   .card .txt{--n:clamp(31px,3.96vw,78px);background:var(--pale);display:grid;grid-template-columns:calc(var(--n)*2.8) minmax(0,1fr);column-gap:calc(var(--n)*.46);align-items:start;padding:26px 24px 34px}
   .card .txt .num{font-style:normal;font-size:var(--n);line-height:.86;white-space:nowrap}
   .card .num small{font-family:var(--small);font-style:normal;font-weight:300;font-size:var(--S);letter-spacing:0;margin-left:.6em}
   .card .txt p{margin-top:4px;color:var(--soft);max-width:36em;text-wrap:pretty}
-  .v-short{font-size:calc(26px*var(--k))}
-  .v-four{font-size:calc(clamp(15px,1.5vw,21px)*var(--k));line-height:1.8;text-align:center}
+  .v-four{font-family:var(--app);font-weight:400;font-size:calc(17*var(--u));line-height:1.859;text-align:center}
   .v-four span{display:block}
   .v-four span:last-child{opacity:.28;border-top:1px dashed currentColor;margin-top:.4em;padding-top:.3em}
   /* 누르는 자리 — 그린 기기의 화면을 선으로만 나눈다. 위 60%, 아래 왼쪽 20%·오른쪽 80% */
   .v-tap{aspect-ratio:3/2;container-type:size;--cut:.5px solid rgba(29,26,22,.18)}   /* 나누는 선은 그림에서 가장 흐리고 가늘다 */
   .v-tap .dev{--w:calc(86cqh*740/1055)}
   .v-tap .screen span{position:absolute;display:grid;place-items:center;font-size:clamp(10px,5cqw,15px);line-height:1;color:var(--ink)}
-  .v-tap .screen .u{inset:0 0 40%}
-  .v-tap .screen .p{left:0;top:60%;bottom:0;width:20%;border-top:var(--cut)}
-  .v-tap .screen .n{left:20%;right:0;top:60%;bottom:0;border-top:var(--cut);border-left:var(--cut);font:inherit;font-size:clamp(10px,5cqw,15px);line-height:1}
+  .v-tap .screen .zu{inset:0 0 40%}
+  .v-tap .screen .zp{left:0;top:60%;bottom:0;width:20%;border-top:var(--cut)}
+  .v-tap .screen .zn{left:20%;right:0;top:60%;bottom:0;border-top:var(--cut);border-left:var(--cut)}
 
   /* 제목 밑의 작은 글자. 선은 단의 끝에 그대로 두고 글자만 옮긴다 */
   .guide .src,.folder .how>div p,.acts button,.steps li{padding-left:calc(var(--L)*var(--ob) + 2px)}
@@ -203,12 +227,8 @@
   .read{display:grid;grid-template-columns:var(--four);border-top:1px solid var(--line)}
   .read,.folder{overflow:hidden;overflow:clip}   /* 기기 그림자는 나눔선에서 끊는다 */
   .read .screen{user-select:none;-webkit-user-select:none}
-  .screen .n,.screen .c{position:absolute;left:0;right:0;text-align:center;font-family:var(--mono);font-style:italic;font-weight:300;font-size:max(10px,3.4cqw);line-height:1;color:var(--soft);pointer-events:none}
-  .screen .n{top:14%}.screen .c{bottom:14%}
-  .screen .s{position:absolute;left:14%;right:14%;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--big);font-size:max(13px,4.3cqw);line-height:1.75;pointer-events:none}
-  html[lang=en] .screen .s{left:11%;right:11%;font-size:max(12px,3.9cqw);line-height:1.65}
-  .screen .big{position:absolute;inset:0;display:grid;place-items:center;font-size:32cqw;color:var(--ink);opacity:0;pointer-events:none}
-  .screen .big.on{opacity:.35}
+  .screen #big{opacity:0}
+  .screen #big.on{opacity:.35}
   .screen .flash{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none}
   .screen .flash.on{opacity:1}
   .hit{position:absolute}
@@ -218,12 +238,11 @@
   .hit.up{inset:0 0 40%;width:100%}
   .hit.pv{left:0;top:60%;bottom:0;width:20%}
   .hit.nx{left:20%;top:60%;bottom:0;right:0}
-  .ui{position:absolute;left:18%;right:18%;bottom:17%;height:32px;display:none;z-index:2}
+  .ui{position:absolute;inset:0;display:none;z-index:2;pointer-events:none}
   .screen.ui-on .ui{display:block}
   .screen.ui-on .c{visibility:hidden}
-  .ui input{width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:linear-gradient(var(--ink),var(--ink)) left center/var(--f,0%) 1px no-repeat,repeating-linear-gradient(90deg,var(--soft) 0 1px,transparent 1px 4px) center/100% 1px no-repeat;cursor:pointer}
-  .ui input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border:1px solid var(--ink);background:var(--paper);border-radius:0}
-  .ui input::-moz-range-thumb{width:8px;height:8px;border:1px solid var(--ink);background:var(--paper);border-radius:0}
+  .ui input{position:absolute;left:27.5%;width:45%;top:82%;height:calc(56*var(--u));transform:translateY(-50%);margin:0;opacity:0;pointer-events:auto;cursor:pointer}
+  .ui input:focus-visible+.tl{outline:2px solid currentColor;outline-offset:6px}
   .guide{display:flex;flex-direction:column;justify-content:space-between;gap:72px;padding:var(--gap) var(--pad)}
   .guide .src{color:var(--soft);margin-top:24px}
   .acts{list-style:none;border-top:1px solid var(--ink)}
@@ -232,21 +251,29 @@
   .acts button:hover::before{opacity:.16}
   .acts b{font-family:var(--big);font-weight:300}
   .acts span{color:var(--soft)}
-  .acts i{font-family:var(--mono);font-style:normal;text-align:right}
+  .acts i{font:italic 200 18px/1 var(--ui);text-align:right}
 
   /* 폴더 */
   .folder{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);border-top:1px solid var(--line)}
   .folder .how{display:flex;flex-direction:column;justify-content:space-between;gap:72px;padding:var(--gap) var(--pad)}
   .folder .how>div p{margin-top:24px;color:var(--soft);max-width:48em}
   /* 목록 화면 — e-ink 와 폰이 같이 쓴다 */
-  .lib{position:absolute;inset:14% 18%;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--big);font-size:max(9px,3.5cqw);line-height:1.3;font-weight:300}
-  .lib>div{display:grid;grid-template-columns:1fr auto 1.1em;gap:.7em;align-items:baseline}
-  .lib .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .lib i{font-family:var(--mono);font-weight:300;opacity:.6}
-  .lib b{font-family:var(--mono);font-weight:300;text-align:right}
-  .lib .hd{font-family:var(--mono);font-size:1.3em}.lib .hd i{font-style:normal;opacity:1}
-  .lib .ft{grid-template-columns:1fr auto 1fr;font-family:var(--mono)}
-  .lib .off .t{opacity:.42}
+  .lib{position:absolute;inset:0 20%;font-size:calc(14*var(--u))}
+  .lib .g{font-size:calc(24*var(--u))}
+  .lib .hd,.lib .ft{position:absolute;left:0;right:0;top:15%;height:0}
+  .lib .ft{top:85%}
+  .lib .hd span{position:absolute;left:0;font:400 calc(20*var(--u))/1 var(--ui);transform:translateY(-50%)}
+  .lib .set{right:calc(51.5*var(--u));transform:translateY(-50%)}
+  .lib .redo{right:0;top:0;transform:translate(-.015em,-47.9%)}
+  .lib .ft .n{top:0;opacity:1}
+  .lib .prev{left:0;transform:translate(-.029em,-50%);opacity:.5}
+  .lib .next{right:0;transform:translate(.011em,-50%)}
+  .lib .rows{position:absolute;left:0;right:0;top:calc(15% + 28*var(--u));bottom:calc(15% + 28*var(--u));display:flex;flex-direction:column}
+  .lib .row{flex:1;display:flex;align-items:center;min-height:0}
+  .lib .t{flex:1;min-width:0;font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lib .m{margin-left:calc(8*var(--u));transform:translateX(calc(20*var(--u)))}
+  .lib .x{width:calc(44.8*var(--u));text-align:right;font:italic 100 calc(20*var(--u))/1 var(--ui);transform:translate(.071em,-7%)}
+  .lib .off .t{opacity:.55}
   .steps{list-style:none;border-top:1px solid var(--ink)}
   .steps li{display:grid;grid-template-columns:2.4em minmax(7em,1fr) 2fr;gap:14px;padding-top:15px;padding-bottom:15px;border-bottom:1px solid var(--line);align-items:baseline}
   .steps i{font-family:var(--mono);font-style:italic;font-weight:300;color:var(--soft)}
@@ -267,16 +294,15 @@
   .ph button.tap:focus-visible{outline-color:var(--light);outline-offset:-8px}
   .pg{position:absolute;inset:0;display:none}
   .pg.on{display:block}
-  .pg .n,.pg .c{position:absolute;left:0;right:0;text-align:center;font-family:var(--mono);font-style:italic;font-weight:300;font-size:4cqw;opacity:.6}
-  .pg .n{top:15%}.pg .c{bottom:15%}
-  .pg .s{text-wrap:balance;word-break:keep-all;position:absolute;left:15%;right:15%;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--big);font-size:max(12px,5.5cqw);line-height:1.75}
-  html[lang=en] .pg .s{left:11%;right:11%;font-size:max(11px,4.7cqw);line-height:1.7}
-  .pg .big{position:absolute;inset:0;display:grid;place-items:center;font-size:31cqw;letter-spacing:-.07em;opacity:.5}
-  .pg .lib{inset:14% 14%;font-size:max(9px,4.4cqw)}
-  .pg .set{position:absolute;inset:14% 14%;font-size:max(9px,4.4cqw)}
-  .pg .set .hd{display:flex;justify-content:space-between;font-family:var(--mono);font-style:italic;margin-bottom:2.6em}
-  .pg .set .hd i{opacity:.45}
-  .pg .set .f{border-bottom:1px solid var(--light);padding:.5em 0;opacity:.62;white-space:nowrap;overflow:hidden}
+  .cfg{position:absolute;inset:0}
+  .cfg .ti{font-size:calc(14*var(--u));left:0;right:0;top:15%;text-align:center;transform:translateY(-59%);opacity:.8}
+  .cfg .sv{font-size:calc(16*var(--u));font-weight:400;right:20%;top:15%;transform:translate(.054em,-50%)}
+  .cfg .lb,.cfg .f{position:absolute;left:20%;right:20%;font:400 calc(12*var(--u))/1.3 var(--ui);white-space:nowrap;overflow:hidden}
+  .cfg .lb{top:calc(15% + 52*var(--u));opacity:.8}
+  .cfg .f{top:calc(15% + 77*var(--u));padding-bottom:calc(6*var(--u));border-bottom:max(1px,var(--u)) solid}
+  .cfg .f span{opacity:.5}
+  .cfg .cr{position:absolute;left:20%;right:20%;bottom:calc(15% - 28*var(--u));font:400 calc(8*var(--u))/calc(26*var(--u)) var(--app);white-space:nowrap;overflow:hidden}
+  .cfg .cr u{text-underline-offset:.2em;text-decoration-thickness:max(.5px,.5*var(--u))}
   .pg img{position:absolute;left:20%;top:50%;width:60%;height:auto;transform:translateY(-50%)}
 
   /* 알아 둘 것 */
@@ -382,7 +408,7 @@
 <section class="open" id="top">
   <div class="pin" id="pin">
     <canvas class="table" id="table" aria-hidden="true"></canvas>
-    <div class="desk" id="desk" aria-hidden="true"><div class="dev"><div class="screen"><div class="n" id="edgeT"></div><div class="c" id="edgeB"></div></div></div></div>
+    <div class="desk" id="desk" aria-hidden="true"><div class="dev"><div class="screen app"><div class="n" id="edgeT"></div><div class="c" id="edgeB"></div></div></div></div>
     <div class="sheet" id="sheet" aria-hidden="true"></div>
 
     <div class="ask" id="ask">
@@ -402,23 +428,23 @@
   </div></div>
   <div class="cards">
     <article class="card">
-      <div class="vis v-short" data-ko="“가자.”">“Let’s go.”</div>
+      <div class="vis app"><div class="s" data-ko="“가자.”">“Let’s go.”</div></div>
       <div class="txt"><div class="num">1<small data-ko="문장">sentence</small></div><div><h3 data-ko="아무리 짧은 문장이라도 한 페이지를 사용합니다.">Every sentence gets its own page, however short.</h3><p data-ko="문장 단위로 한 페이지를 보여주므로, 매우 짧은 문장에도 한 페이지를 할애합니다.">Pages are made sentence by sentence, so even a very short one is given a full page.</p></div></div>
     </article>
     <article class="card">
-      <div class="vis"><div class="v-four" data-ko="<span>밤중을 지난 무렵인지 죽은 듯이</span><span>고요한 속에서 짐승 같은</span><span>달의 숨소리가 손에 잡힐 듯이</span><span>들리며, 콩 포기와</span><span>옥수수 잎새가 한층</span>"><span>Either the well was very deep,</span><span>or she fell very slowly, for</span><span>she had plenty of time as she</span><span>went down to look about her</span><span>and to wonder what was going</span></div></div>
+      <div class="vis app"><div class="v-four" data-ko="<span>밤중을 지난 무렵인지 죽은 듯이</span><span>고요한 속에서 짐승 같은</span><span>달의 숨소리가 손에 잡힐 듯이</span><span>들리며, 콩 포기와</span><span>옥수수 잎새가 한층</span>"><span>Either the well was very deep,</span><span>or she fell very slowly, for</span><span>she had plenty of time as she</span><span>went down to look about her</span><span>and to wonder what was going</span></div></div>
       <div class="txt"><div class="num">4<small data-ko="줄">lines</small></div><div><h3 data-ko="긴 문장은 네 줄까지만 표기합니다.">Long sentences run four lines at a time.</h3><p data-ko="한 눈에 파악 가능한 텍스트 길이는 4줄로 정했으며, 테스트 결과 네 줄을 넘는 경우는 23% 이내였습니다.">We set four lines as the most you can take in at a glance. In our test, no more than 23% of sentences ran past that.</p></div></div>
     </article>
     <article class="card">
-      <div class="vis v-tap" aria-hidden="true"><div class="dev"><div class="screen"><span class="u" data-ko="조작판">Controls</span><span class="p" data-ko="이전">Back</span><span class="n" data-ko="다음">Next</span></div></div></div>
+      <div class="vis v-tap" aria-hidden="true"><div class="dev"><div class="screen"><span class="zu" data-ko="조작판">Controls</span><span class="zp" data-ko="이전">Back</span><span class="zn" data-ko="다음">Next</span></div></div></div>
       <div class="txt"><div class="num">80:20</div><div><h3 data-ko="조작 빈도에 따른 영역 구분">Areas sized by how often they are used</h3><p data-ko="디바이스 하단부의 80%를 다음 페이지에 할애하며, 위쪽은 페이지 UI를 보여줍니다. 우측으로 스와이프하여 이전 페이지로 돌아갈 수도 있습니다.">Tapping 80% of the lower part turns to the next page, and the upper part brings up the controls. You can also swipe right to go back a page.</p></div></div>
     </article>
     <article class="card">
-      <div class="vis v-ui"><div class="top" aria-hidden="true"><b style="font-weight:300">↰</b><i>3</i><b style="font-weight:300">↩</b></div><span data-ko="달은 지금 긴 산허리에 걸려 있다.">Down, down, down.</span><div class="band" aria-hidden="true"></div></div>
+      <div class="vis app"><div aria-hidden="true"><b class="g back">↰</b><div class="n">15</div><b class="g redo">↩</b><div class="tl" data-tl="23,14"></div></div><div class="s" data-ko="달은 지금 긴 산허리에 걸려 있다.">Down, down, down.</div></div>
       <div class="txt"><div class="num">5<small data-ko="초">seconds</small></div><div><h3 data-ko="UI는 5초 내로 사라집니다.">The controls disappear after 5 seconds.</h3><p data-ko="손대지 않으면 문장과 번호, 시각만 표기함으로써 문장 자체에 집중하게 합니다.">Leave the screen alone and only the sentence, its number and the time remain, so the sentence has your attention.</p></div></div>
     </article>
     <article class="card">
-      <div class="vis v-clock"><div class="num" aria-hidden="true">10:45</div><span data-ko="방울소리가 시원스럽게<br>딸랑딸랑 메밀 밭께로 흘러간다.">Would the fall never come to an end?</span></div>
+      <div class="vis app"><div class="big" aria-hidden="true">10:45</div><div class="s" data-ko="방울소리가 시원스럽게 딸랑딸랑 메밀 밭께로 흘러간다.">Would the fall never come to an end?</div></div>
       <div class="txt"><div class="num">15<small data-ko="분">minutes</small></div><div><h3 data-ko="E-ink 디바이스에선 화면 잔상을 15분마다 정리합니다.">E-ink devices clear screen ghosting every 15 minutes.</h3><p data-ko="일반 디바이스에선 시계만 표기합니다.">Other devices show only the clock.</p></div></div>
     </article>
   </div>
@@ -426,15 +452,16 @@
 
 <section class="read" id="read">
   <div class="stage"><div class="dev">
-    <div class="screen" id="screen" role="group" aria-label="30EBSE reading screen" data-ko-label="30EBSE 읽기 화면">
-      <div class="big num" id="big" aria-hidden="true"></div>
+    <div class="screen app" id="screen" role="group" aria-label="30EBSE reading screen" data-ko-label="30EBSE 읽기 화면">
+      <div class="big" id="big" aria-hidden="true"></div>
       <div class="n" id="sn"></div>
-      <div class="s" id="st" aria-live="polite"></div>
+      <div class="g hint" id="hint" aria-hidden="true">↩</div>
+      <div class="s cut" id="st" aria-live="polite"></div>
       <div class="c" id="sc"></div>
       <button type="button" class="hit up" id="hUp" aria-label="Controls" data-ko-label="조작판"></button>
       <button type="button" class="hit pv" id="hPv" aria-label="Previous sentence" data-ko-label="이전 문장"></button>
       <button type="button" class="hit nx" id="hNx" aria-label="Next sentence" data-ko-label="다음 문장"></button>
-      <div class="ui"><input type="range" id="seek" min="0" value="0" aria-label="Reading position" data-ko-label="읽는 자리"></div>
+      <div class="ui"><b class="g back" aria-hidden="true">↰</b><b class="g redo" aria-hidden="true">↩</b><input type="range" id="seek" min="0" value="0" aria-label="Reading position" data-ko-label="읽는 자리"><div class="tl" id="tl" aria-hidden="true"></div></div>
       <div class="flash" id="flash"></div>
     </div>
   </div></div>
@@ -465,17 +492,18 @@
       <li><i>4</i><b data-ko="붙여넣기">Paste</b><span data-ko="앱의 ○를 눌러 링크를 넣고 Save를 누릅니다.">Tap ○ in the app, paste the link and tap Save.</span></li>
     </ol>
   </div>
-  <div class="stage"><div class="dev"><div class="screen" role="img" aria-label="List screen showing the texts in the folder" data-ko-label="폴더 안의 글이 줄지어 있는 목록 화면"><div class="lib" data-lib="8"></div></div></div></div>
+  <div class="stage"><div class="dev"><div class="screen app" role="img" aria-label="List screen showing the texts in the folder" data-ko-label="폴더 안의 글이 줄지어 있는 목록 화면"><div class="lib" data-lib></div></div></div></div>
 </section>
 
 <section class="phone" id="phone" data-lit>
   <div class="stage"><div class="ph"><div class="cam"></div>
-    <div class="scr" id="phone-scr">
-      <div class="pg on" data-pg="read"><div class="n" id="pn"></div><div class="s" id="pt" aria-live="polite"></div><div class="c" data-now></div></div>
-      <div class="pg" data-pg="list"><div class="lib" data-lib="11"></div></div>
-      <div class="pg" data-pg="set"><div class="set"><div class="hd"><b style="font-weight:300">↰</b><i>Settings</i><b style="font-weight:300">Save</b></div><div>Google Drive URL</div><div class="f" data-ko="구글 드라이브 공유 폴더 URL">Shared folder URL</div></div></div>
+    <div class="scr app" id="phone-scr">
+      <div class="pg on" data-pg="read"><div class="n" id="pn"></div><div class="s cut" id="pt" aria-live="polite"></div><div class="c" data-now></div></div>
+      <div class="pg" data-pg="list"><div class="lib" data-lib></div></div>
+      <div class="pg" data-pg="set"><div class="cfg"><b class="g back">↰</b><div class="g ti">Settings</div><div class="g sv">Save</div><div class="lb">Google Drive URL</div><div class="f"><span data-ko="구글 드라이브 공유 폴더 URL">Shared folder URL</span></div>
+        <div class="cr" aria-hidden="true">30EBSE <span id="setVer"></span> · © artbrain<br><u>에이투지체 · Geist Mono — SIL Open Font License 1.1</u><br><u>PdfBox-Android · OkHttp · AndroidX — Apache License 2.0</u><br><u>juniversalchardet — Mozilla Public License 1.1</u><br>github.com/marzipan2025/30EBSE</div></div></div>
       <div class="pg" data-pg="pic"><div class="n">6</div><img src="img/foucault.svg" width="300" height="300" alt="Michel Foucault, 1974"><div class="c" data-now></div></div>
-      <div class="pg" data-pg="clock"><div class="big num" data-now></div><div class="s" data-ko="달은 지금 긴 산허리에 걸려 있다.">Down, down, down.</div></div>
+      <div class="pg" data-pg="clock"><div class="big" data-now></div><div class="n">3</div><div class="c" data-now></div><div class="s" data-ko="달은 지금 긴 산허리에 걸려 있다.">Down, down, down.</div></div>
       <button type="button" class="tap" id="ptap" aria-label="Next sentence" data-ko-label="다음 문장"></button>
     </div></div></div>
   <div class="guide">
@@ -544,7 +572,7 @@
   <dl>
     <div><dt data-ko="에이투지체">A2Z</dt><dd>© 2026 PT&amp;<br><a href="font/OFL-a2z.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
     <div><dt data-ko="카카오 작은글씨">Kakao Small Sans</dt><dd>© 2024 The Kakao Small Sans Project Authors<br><a href="font/OFL-kakao-small-sans.txt" target="_blank">SIL Open Font License 1.1</a></dd></div>
-    <div><dt>Geist Mono</dt><dd>© 2024 The Geist Project Authors<br><a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
+    <div><dt>Geist Mono</dt><dd>© 2024 The Geist Project Authors<br><a href="font/OFL-geist-mono.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a></dd></div>
     <div><dt data-ko="예시 글">Sample texts</dt><dd data-ko="이효석 「메밀꽃 필 무렵」. 저작권 보호 기간이 끝난 글입니다.">Alice’s Adventures in Wonderland, Lewis Carroll. Public domain.</dd></div>
     <div><dt data-ko="폰 화면의 사진">Photo on the phone</dt><dd>Michel Foucault, 1974. Arquivo Nacional (Brasil)<br><a href="https://commons.wikimedia.org/wiki/File:Michel_Foucault_1974_Brasil.jpg" target="_blank" rel="noopener">Public domain</a></dd></div>
   </dl>
@@ -568,7 +596,7 @@
       const apk = assets.find(a => /\.apk$/i.test(a.name) && a.state === 'uploaded' && a.size > 0);
       if (!apk || !tag_name) return;
       $('apk').href = apk.browser_download_url;
-      $('ver').textContent = $('spVer').textContent = tag_name.replace(/^v/, '');
+      $('ver').textContent = $('spVer').textContent = $('setVer').textContent = tag_name.replace(/^v/, '');
       const day = new Date(published_at), two = n => String(n).padStart(2,'0');
       $('spDay').textContent = `${day.getFullYear()}-${two(day.getMonth()+1)}-${two(day.getDate())}`;
       $('spSize').textContent = (apk.size/1e6).toFixed(1)+' MB';
@@ -578,11 +606,11 @@
 
   /* ---- 글: 둘 다 저작권이 끝난 작품. 문단 > 문장. keep = 첫 화면에서 끝까지 남는 문장 ---- */
   const TEXT = {
-    ko:{keep:4, max:70, tail:7, doc:[
+    ko:{keep:4, tail:7, doc:[
       ['이지러는 졌으나 보름을 갓 지난 달은 부드러운 빛을 흔붓이 흘리고 있다.','대화까지는 팔십 리의 밤길, 고개를 둘이나 넘고 개울을 하나 건너고 벌판과 산길을 걸어야 된다.','달은 지금 긴 산허리에 걸려 있다.'],
       ['밤중을 지난 무렵인지 죽은 듯이 고요한 속에서 짐승 같은 달의 숨소리가 손에 잡힐 듯이 들리며, 콩 포기와 옥수수 잎새가 한층 달에 푸르게 젖었다.','산허리는 온통 메밀 밭이어서 피기 시작한 꽃이 소금을 뿌린 듯이 흐붓한 달빛에 숨이 막힐 지경이다.','붉은 대공이 향기같이 애잔하고 나귀들의 걸음도 시원하다.'],
       ['길이 좁은 까닭에 세 사람은 나귀를 타고 외줄로 늘어섰다.','방울소리가 시원스럽게 딸랑딸랑 메밀 밭께로 흘러간다.','앞장선 허 생원의 이야기 소리는 꽁무니에 선 동이에게는 확적히는 안 들렸으나, 그는 그대로 개운한 제멋에 적적하지는 않았다.']]},
-    en:{keep:0, max:112, tail:16, doc:[
+    en:{keep:0, tail:16, doc:[
       ['In another moment down went Alice after it, never once considering how in the world she was to get out again.'],
       ['The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.'],
       ['Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next.','First, she tried to look down and make out what she was coming to, but it was too dark to see anything; then she looked at the sides of the well, and noticed that they were filled with cupboards and book-shelves; here and there she saw maps and pictures hung upon pegs.']]}
@@ -650,9 +678,9 @@
     /* 책 한 쪽은 늘 같은 폭으로 짜고 기기 화면에 맞춰 줄인다. 홀로 남는 문장은 화면 폭에 견준 크기로 */
     const sw = W*DEV.w, sh = H*DEV.h, w = sheet.offsetWidth, h = sheet.offsetHeight, s = Math.min(sw*.78/w, sh*.82/h);
     const cx = vw/2, cy = mid - H*.045;
-    const fs = lang === 'en' ? Math.max(10, sw*.0344) : Math.max(10.4, sw*.04);
+    const fs = 17*Math.max(sw/466, .6);   /* 앱의 본문 17dp */
     sheet.style.setProperty('--sf', fs/s+'px');
-    sheet.style.setProperty('--sw', Math.max(sw*.624, Math.min(sw*.78, fs*16.2))/s+'px');   /* 좁은 화면에서도 네 줄 안에 들도록 */
+    sheet.style.setProperty('--sw', sw*.6/s+'px');   /* 글 상자 60% */
     desk.style.transform = `translate(${cx}px,${cy}px)`;
     const place = `translate(${cx-w*s/2}px,${cy-h*s/2}px) scale(${s})`;
     G = {cx, mid};
@@ -717,7 +745,7 @@
       e.style.letterSpacing = a.ls+(b.ls-a.ls)*m+'em';
       e.style.opacity = hop ? clamp(Math.abs(2*m-1)*1.6-.6) : 1;
     });
-    const e1 = span(p,.76,.84); $('edgeT').style.opacity = e1; $('edgeB').style.opacity = e1;
+    const e1 = .8*span(p,.76,.84); $('edgeT').style.opacity = e1; $('edgeB').style.opacity = e1;
     const out = 1-span(p,.04,.13);   /* 앞 글이 다 사라진 뒤 같은 자리에 다음 글이 나온다 */
     table(out);
     const c1 = Math.min(span(p,.14,.20), 1-span(p,.34,.39));
@@ -746,26 +774,48 @@
   /* 주소창만 접히거나 펴진 것이면 장면은 그대로다 */
   const sized = () => [innerWidth, $('pin').offsetHeight, devicePixelRatio].join();
   let size = sized();
-  addEventListener('resize', () => { if (sized() === size) return; size = sized(); measure(); goal = P = target(); draw(P); theme(); });
+  addEventListener('resize', () => { if (sized() === size) return; size = sized(); reflow(); measure(); goal = P = target(); draw(P); theme(); });
 
   /* ---- 읽어 보기 ---- */
   const screen = $('screen'), seek = $('seek');
-  let pages = [], at = 0, uiT = 0, busy = false;
-  /* 넘치는 문장은 쉼표처럼 뜻이 끊기는 자리에서 먼저 나누고, 짧은 꼬리는 앞 쪽에 붙인다 — 앱과 같은 규칙 */
-  function split(s, max, tail){
-    const out = [];
-    while (s.length > max+tail) {
-      const head = s.slice(0, max+1);
-      let cut = Math.max(head.lastIndexOf(', '), head.lastIndexOf('; '))+1;
-      if (cut < max*.3) cut = head.lastIndexOf(' ');
-      out.push(s.slice(0,cut).trim()); s = s.slice(cut).trim();
-    }
-    return out.concat(s);
+  const phone = $('phone-scr');
+  let pages = [], ppages = [], at = 0, pat = 0, uiT = 0, hintT = 0, busy = false;
+  /* 앱처럼 실제 글꼴로 재어 나눈다. 줄은 띄어쓰기에서만 바꾸고 한 쪽은 네 줄까지.
+     넘치는 문장은 쉼표처럼 뜻이 끊기는 자리에서 먼저 나누고, 짧은 꼬리는 다섯 줄까지 앞 쪽에 붙인다 */
+  const dp = el => Math.max(el.clientWidth/(el === phone ? 361 : 466), .6), pen = document.createElement('canvas').getContext('2d');
+  function paginate(el){
+    const T = TEXT[lang], w = el.clientWidth*.6;
+    pen.font = `400 ${17*dp(el)}px ${getComputedStyle(document.documentElement).getPropertyValue('--app')}`;
+    const wrap = s => s.split(' ').reduce((l, t) => { const j = l.length ? l[l.length-1]+' '+t : t; if (l.length && pen.measureText(j).width <= w) l[l.length-1] = j; else l.push(t); return l; }, []);
+    const split = s => {
+      const out = [];
+      for (;;) {
+        const l = wrap(s);
+        if (l.length <= 4) break;
+        const head = l.slice(0,4).join(' '), rest = s.slice(head.length).trim();
+        if (l.length === 5 && rest.length < T.tail) break;
+        let cut = Math.max(head.lastIndexOf(', '), head.lastIndexOf('; '))+1;
+        if (cut < head.length*.3) cut = head.length;
+        out.push(s.slice(0,cut).trim()); s = s.slice(cut).trim();
+      }
+      return out.concat(s).map(p => wrap(p).join('\n'));
+    };
+    return T.doc.flat().flatMap(split);
+  }
+  /* 띠 — 칸은 7.5dp 보다 좁아지지 않게 묶는다 */
+  function strip(el, count, now, room){
+    const n = Math.max(1, Math.min(count, Math.floor((room+1.5)/9))), k = Math.min(n-1, Math.floor(now*n/count));
+    el.innerHTML = Array.from({length:n}, (_, i) => i === k ? '<i class="now"></i>' : '<i></i>').join('');
+  }
+  document.querySelectorAll('[data-tl]').forEach(e => { const [n, k] = e.dataset.tl.split(','); strip(e, +n, +k, 210); });
+  function reflow(){
+    pages = paginate(screen); ppages = paginate(phone);
+    seek.max = pages.length-1; show(at); pshow(Math.min(pat, ppages.length-1)); lists();
   }
   function show(i){
     at = clamp(i, 0, pages.length-1);
     $('st').textContent = pages[at]; $('sn').textContent = at+1;
-    seek.value = at; seek.style.setProperty('--f', at/(pages.length-1)*100+'%');
+    seek.value = at; strip($('tl'), pages.length, at, screen.clientWidth*.45/dp(screen));
   }
   function ui(on){ clearTimeout(uiT); screen.classList.toggle('ui-on', on); if (on) uiT = setTimeout(() => ui(false), 5000); }
   function chime(){
@@ -777,7 +827,7 @@
       setTimeout(() => { $('flash').classList.add('on'); setTimeout(() => { $('flash').classList.remove('on'); busy = false; }, 140); }, 100);
     }, 1500);
   }
-  const act = {nx:() => show(at === pages.length-1 ? 0 : at+1), pv:() => show(at-1), up:() => ui(!screen.classList.contains('ui-on')), clock:chime};
+  const act = {nx:() => show(at === pages.length-1 ? 0 : at+1), pv:() => { if (!at) return; show(at-1); clearTimeout(hintT); $('hint').classList.add('on'); hintT = setTimeout(() => $('hint').classList.remove('on'), 1000); }, up:() => ui(!screen.classList.contains('ui-on')), clock:chime};
   $('hNx').onclick = act.nx; $('hPv').onclick = act.pv; $('hUp').onclick = act.up;
   seek.oninput = () => { show(+seek.value); ui(true); };
   screen.addEventListener('keydown', e => {
@@ -799,8 +849,7 @@
   clock(); setInterval(clock, 1000);
 
   /* ---- 폰 ---- */
-  let pat = 0;
-  const pshow = i => { pat = (i+pages.length)%pages.length; $('pt').textContent = pages[pat]; $('pn').textContent = pat+1; };
+  const pshow = i => { pat = (i+ppages.length)%ppages.length; $('pt').textContent = ppages[pat]; $('pn').textContent = pat+1; };
   function pgo(k){
     document.querySelectorAll('.pg').forEach(e => e.classList.toggle('on', e.dataset.pg === k));
     $('pacts').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.to === k));
@@ -815,10 +864,11 @@
   };
   function lists(){
     document.querySelectorAll('[data-lib]').forEach(el => {
-      const rows = LIB[lang].slice(0, +el.dataset.lib);
-      el.innerHTML = '<div class="hd"><span>30EBSE</span><i>○</i><b>↩</b></div>'
-        + rows.map(([t,w]) => `<div class="${w ? '' : 'off'}"><span class="t">${t}</span><i>${w || ''}</i><b>${w ? '×' : ''}</b></div>`).join('')
-        + '<div class="ft"><span>←</span><i>1/4</i><b>→</b></div>';
+      /* 칸은 44.8dp — 머리와 발 사이에 들어가는 만큼만 놓는다 */
+      const app = el.closest('.app'), rows = LIB[lang].slice(0, Math.floor((app.clientHeight*.7/dp(app)-56)/44.8));
+      el.innerHTML = '<div class="hd"><span>30EBSE</span><b class="g set">○</b><b class="g redo">↩</b></div><div class="rows">'
+        + rows.map(([t,w]) => `<div class="row${w ? '' : ' off'}"><span class="t">${t}</span><i class="m">${w || ''}</i><b class="x">${w ? '×' : ''}</b></div>`).join('')
+        + '</div><div class="ft"><b class="g prev">←</b><div class="n">1/4</div><b class="g next">→</b></div>';
     });
   }
 
@@ -839,8 +889,8 @@
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
     document.title = META[l].title;
     document.querySelector('meta[name=description]').content = META[l].desc;
-    pages = TEXT[l].doc.flat().flatMap(s => split(s, TEXT[l].max, TEXT[l].tail));
-    seek.max = pages.length-1; show(0); pshow(lang === 'en' ? 0 : 2); lists();
+    at = pat = 0; reflow();
+    if (!en) pshow(ppages.findIndex(p => p.startsWith('달은')));
     buildSheet(); goal = P = target(); draw(P); theme();
     if (save) try { localStorage.setItem('lang', l); } catch(e) {}
   }
@@ -848,7 +898,9 @@
   let start = new URLSearchParams(location.search).get('lang');
   if (!start) try { start = localStorage.getItem('lang'); } catch(e) {}
   setLang(start === 'ko' ? 'ko' : 'en');
-  document.fonts.ready.then(() => { measure(); draw(P); });
+  /* 글꼴이 늦게 오면 다시 재어 나눈다. 말을 바꿀 때 받는 글꼴도 있다 */
+  const fonts = () => { reflow(); measure(); draw(P); };
+  document.fonts.ready.then(fonts); document.fonts.addEventListener('loadingdone', fonts);
 </script>
 </body>
 </html>
