@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>30EBSE — One sentence at a time?</title>
+<title>30EBSE — ONE sentence at a time?</title>
 <meta name="description" content="An e-ink reader that puts a single sentence on each page. It reads the texts in your Google Drive folder, no sign-in.">
 <meta name="theme-color" content="#f8f3e9">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -12,9 +12,9 @@
 <link rel="canonical" href="https://30ebse.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://30ebse.vercel.app/">
-<meta property="og:title" content="One sentence at a time?">
+<meta property="og:title" content="ONE sentence at a time?">
 <meta property="og:description" content="30EBSE — an e-ink reader with a single sentence on each page">
-<meta property="og:image" content="https://30ebse.vercel.app/img/og.png">
+<meta property="og:image" content="https://30ebse.vercel.app/img/og.png?2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -475,7 +475,7 @@
 
 <section class="decide" id="decide">
   <div class="left"><div class="stick">
-    <h2 data-ko="한 문장 규칙은<br> 다음과 같습니다.">One sentence,<br> five rules.</h2>
+    <h2 data-ko="한 문장 규칙은<br> 다음과 같습니다.">ONE sentence,<br> five rules.</h2>
   </div></div>
   <div class="cards">
     <article class="card">
@@ -563,9 +563,9 @@
       <p class="src" data-ko="빛나는 화면이면 앱이 알아서 검은 바탕에 흰 글자로 바꿉니다. 따로 고를 것은 없습니다. 안드로이드 11 이상이면 됩니다.">The app notices a glowing screen and switches to white text on black. There is nothing to set. Any phone with Android 11 or later will do.</p>
     </div>
     <ul class="acts" id="pacts">
-      <li><button type="button" data-to="read" aria-pressed="true"><b data-ko="읽기">Reading</b><span data-ko="폰에서도 한 문장. 누르는 자리도 같습니다">Still one sentence, with the same places to tap</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="read" aria-pressed="true"><b data-ko="읽기">Reading</b><span data-ko="폰에서도 한 문장. 누르는 자리도 같습니다">Still ONE sentence, with the same places to tap</span><i aria-hidden="true">→</i></button></li>
       <li><button type="button" data-to="list" aria-pressed="false"><b data-ko="목록">List</b><span data-ko="같은 폴더 링크를 넣으면 같은 글이 보입니다">Add the same folder link and the same texts appear</span><i aria-hidden="true">→</i></button></li>
-      <li><button type="button" data-to="set" aria-pressed="false"><b data-ko="설정">Settings</b><span data-ko="폴더 링크 하나만 넣습니다">One folder link is all it asks for</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-to="set" aria-pressed="false"><b data-ko="설정">Settings</b><span data-ko="폴더 링크 하나만 넣습니다">ONE folder link is all it asks for</span><i aria-hidden="true">→</i></button></li>
       <li><button type="button" data-to="pic" aria-pressed="false"><b data-ko="사진">Pictures</b><span data-ko="epub 속 사진은 뒤집지 않고 그대로 보여 줍니다">Pictures in an epub are not inverted</span><i aria-hidden="true">→</i></button></li>
       <li><button type="button" data-to="clock" aria-pressed="false"><b data-ko="시계">Clock</b><span data-ko="15분마다 지나갑니다. 화면은 깜빡이지 않습니다">Drifts by every 15 minutes, with no screen flash</span><i aria-hidden="true">→</i></button></li>
     </ul>
@@ -697,7 +697,7 @@
   const COUNT = {ko:['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'], en:['','one','two','three','four','five','six','seven','eight','nine','ten']};
   const META = {
     ko:{title:'30EBSE — 독서를 한 문장씩 한다면?', desc:'한 쪽에 문장 하나만 놓는 e-ink 리더. 구글 드라이브 폴더에 넣어 둔 글을 로그인 없이 읽습니다.', cap:n=>`책 한 쪽을 펴면<br> ${n} 문장이<br> 한꺼번에 보입니다.`},
-    en:{title:'30EBSE — One sentence at a time?', desc:'An e-ink reader that puts a single sentence on each page. It reads the texts in your Google Drive folder, no sign-in.', cap:n=>`${n[0].toUpperCase()+n.slice(1)}<br> sentences<br> all<br> at once.`}
+    en:{title:'30EBSE — ONE sentence at a time?', desc:'An e-ink reader that puts a single sentence on each page. It reads the texts in your Google Drive folder, no sign-in.', cap:n=>`${n[0].toUpperCase()+n.slice(1)}<br> sentences<br> all<br> at once.`}
   };
   let lang = 'en';
   const now = () => { const d = new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
